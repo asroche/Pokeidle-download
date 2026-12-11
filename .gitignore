@@ -1,0 +1,8 @@
+node_modules/
+.pokebot-*
+*.log
+.env
+.env.*
+/Assistente Idle.exe
+/dist/*.exe
+/dist/*.ico

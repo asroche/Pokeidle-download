@@ -1,0 +1,19 @@
+{
+  "name": "assistente-idle",
+  "version": "1.0.27",
+  "license": "MIT",
+  "private": true,
+  "description": "Assistente Idle: Hub multi-contas, modo Eco headless e automação desenvolvidos especificamente para o PokeIdle (pokeidle.io)",
+  "type": "module",
+  "scripts": {
+    "hub": "node src/desktop/launch-hub.mjs",
+    "eco": "node src/headless/multi-daemon.mjs",
+    "celular": "node src/headless/multi-daemon.mjs --celular",
+    "headless": "node headless-farm.mjs",
+    "brand:runtime": "node src/desktop/brand-runtime.mjs"
+  },
+  "dependencies": {
+    "electron": "^43.8.12",
+    "resedit": "^3.1.1"
+  }
+}

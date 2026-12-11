@@ -1,0 +1,8 @@
+dist/pokebot.user.js text eol=lf
+src/** text eol=lf
+CHANGELOG.md text eol=lf
+*.bat text eol=crlf
+android/gradlew text eol=lf
+*.jar binary
+*.keystore binary
+*.png binary

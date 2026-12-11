@@ -1,0 +1,2015 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://raw.githubusercontent.com data:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>Assistente Idle</title>
+  <script src="icons.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" id="hubTopbar">
+      <div class="brand">
+        <img src="../../assets/assistente-idle-icon.png" width="28" height="28" alt="" class="brand-icon" />
+        <span class="brand-title">Assistente <span>Idle</span></span>
+        <span class="brand-ver">v1.0.27</span>
+      </div>
+
+      <nav class="account-tabs" id="accountTabs" aria-label="Contas">
+        <button type="button" class="acc-tab active" data-acc="1" draggable="true" aria-label="Conta 1" aria-pressed="true">
+          <span class="acc-num">1</span>
+          <span class="acc-avatar"><img class="acc-sprite" id="tabSprite-1" alt="" hidden /><span class="acc-dot" id="dot-1"></span></span>
+          <span class="acc-meta">
+            <span class="acc-name" id="tabName-1">Conta 1</span>
+            <span class="acc-sub" id="tabSub-1">Offline</span>
+          </span>
+          <span class="acc-audio" id="tabAudio-1" role="button" hidden></span>
+        </button>
+        <button type="button" class="acc-tab" data-acc="2" draggable="true" aria-label="Conta 2" aria-pressed="false">
+          <span class="acc-num">2</span>
+          <span class="acc-avatar"><img class="acc-sprite" id="tabSprite-2" alt="" hidden /><span class="acc-dot" id="dot-2"></span></span>
+          <span class="acc-meta">
+            <span class="acc-name" id="tabName-2">Conta 2</span>
+            <span class="acc-sub" id="tabSub-2">Offline</span>
+          </span>
+          <span class="acc-audio" id="tabAudio-2" role="button" hidden></span>
+        </button>
+        <button type="button" class="acc-tab" data-acc="3" draggable="true" aria-label="Conta 3" aria-pressed="false">
+          <span class="acc-num">3</span>
+          <span class="acc-avatar"><img class="acc-sprite" id="tabSprite-3" alt="" hidden /><span class="acc-dot" id="dot-3"></span></span>
+          <span class="acc-meta">
+            <span class="acc-name" id="tabName-3">Conta 3</span>
+            <span class="acc-sub" id="tabSub-3">Offline</span>
+          </span>
+          <span class="acc-audio" id="tabAudio-3" role="button" hidden></span>
+        </button>
+        <button type="button" class="acc-tab" data-acc="4" draggable="true" aria-label="Conta 4" aria-pressed="false">
+          <span class="acc-num">4</span>
+          <span class="acc-avatar"><img class="acc-sprite" id="tabSprite-4" alt="" hidden /><span class="acc-dot" id="dot-4"></span></span>
+          <span class="acc-meta">
+            <span class="acc-name" id="tabName-4">Conta 4</span>
+            <span class="acc-sub" id="tabSub-4">Offline</span>
+          </span>
+          <span class="acc-audio" id="tabAudio-4" role="button" hidden></span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="btn sm primary" id="btnStartDayAll" title="Roda a rotina do dia em todas as contas com sessão: passe, prey, recompensas, chocadeira, compras e voto (você vota)">Iniciar dia</button>
+        <button type="button" class="btn sm" id="btnStartScreen" title="Escolher contas, entrar ou criar conta">Contas</button>
+        <button type="button" class="btn sm settings-trigger" id="btnSettings" data-open-settings="automation" data-icon="sliders" aria-haspopup="dialog" aria-controls="automationSettings">Configurações</button>
+        <button type="button" class="btn sm eco-btn" id="btnAllHeadless" aria-haspopup="dialog" aria-label="Modo Eco" title="Mover jogos abertos para o modo Eco" data-icon="leaf">Modo Eco</button>
+        <button type="button" class="btn sm mobile-sync-btn" id="btnMobileSync" title="Ver e controlar as contas pelo celular de qualquer lugar">Celular</button>
+        <div class="bell-wrap" id="bellWrap">
+          <button type="button" class="top-icon" id="btnBell" aria-expanded="false" aria-controls="bellPopover" aria-label="Notificações" title="Notificações (tecla B)" data-icon="bell"><span class="bell-count hidden" id="bellCount">0</span></button>
+          <div class="top-popover bell-popover hidden" id="bellPopover" role="dialog" aria-label="Notificações">
+            <div class="pop-head">
+              <span class="pop-title">Notificações</span>
+              <span class="bell-head-acts">
+                <button type="button" class="link-btn" id="btnBellClear">Dispensar tudo</button>
+                <button type="button" class="link-btn hidden" id="btnBellWipe" title="Apaga a lista de notificações">Limpar</button>
+                <button type="button" class="icon-btn" id="btnBellCfg" aria-expanded="false" aria-label="Escolher o que aparece no sino" title="Escolher o que aparece no sino" data-icon="sliders"></button>
+              </span>
+            </div>
+            <div class="bell-tabs" role="tablist" aria-label="Tipo de aviso">
+              <button type="button" role="tab" class="bell-tab" id="bellTabNeed" data-bell-tab="need" aria-selected="true">Precisa de você<b id="bellTabNeedN">0</b></button>
+              <button type="button" role="tab" class="bell-tab" id="bellTabFeed" data-bell-tab="feed" aria-selected="false">Notificações<b id="bellTabFeedN">0</b></button>
+            </div>
+            <div class="bell-accs hidden" id="bellAccs" role="group" aria-label="Filtrar por conta"></div>
+            <ul class="bell-list" id="bellList"></ul>
+            <div class="bell-cfg hidden" id="bellCfg"></div>
+          </div>
+        </div>
+        <div class="update-wrap" id="updateWrap">
+          <button type="button" class="top-icon update-btn" id="btnUpdateToggle" aria-expanded="false" aria-controls="updatePopover" aria-label="Atualizações" title="Atualizações do Assistente Idle" data-icon="download"><span class="btn-label"></span></button>
+          <div class="update-popover hidden" id="updatePopover" role="dialog" aria-label="Atualização do Assistente Idle">
+            <div class="update-pop-head">
+              <span class="update-pop-title" id="updatePopTitle">Atualizações</span>
+              <span class="update-ver-tag" id="updatePopVer">v1.0.27</span>
+            </div>
+            <div class="update-pop-desc" id="updatePopDesc">Verificando Releases do GitHub...</div>
+            <div class="update-progress hidden" id="updateProgWrap">
+              <div class="update-prog-track"><div class="update-prog-fill" id="updateProgFill" style="width:0%"></div></div>
+              <div class="update-prog-txt" id="updateProgTxt">0%</div>
+            </div>
+            <div class="update-pop-notes hidden" id="updatePopNotes"></div>
+            <label class="update-sync-row" for="chkMainSync">
+              <input type="checkbox" id="chkMainSync" />
+              <span><b>Sincronizar tudo</b> <span class="update-sync-hint">Recebe cada mudança do GitHub assim que sai, sem esperar a Release. Essas mudanças não passam pela assinatura do dono; ligue só se acompanha o desenvolvimento.</span></span>
+            </label>
+            <label class="update-sync-row hidden" for="chkGitAuto" id="rowGitAuto">
+              <input type="checkbox" id="chkGitAuto" />
+              <span><b>Atualizar sozinho</b> <span class="update-sync-hint">Quando houver mudança no GitHub, o app baixa e reinicia sozinho (espera se você estiver jogando numa conta).</span></span>
+            </label>
+            <div class="update-safe-note">Suas 4 contas, sessões e configurações ficam preservadas.</div>
+            <div class="update-pop-actions">
+              <button type="button" class="btn sm primary hidden" id="btnUpdateInstall">Baixar e atualizar</button>
+              <button type="button" class="btn sm" id="btnUpdateCheck">Verificar</button>
+              <button type="button" class="btn sm" id="btnUpdateOpenRelease">Release</button>
+            </div>
+          </div>
+        </div>
+        <div class="pix-wrap hidden" id="pixSupport" data-pix-key="">
+          <button type="button" class="top-icon pix-btn" id="btnPixToggle" aria-expanded="false" aria-controls="pixPopover" aria-label="Apoiar o desenvolvimento" title="Apoiar o desenvolvimento do Assistente Idle" data-icon="heart"><span class="pix-label">Apoiar</span></button>
+          <div class="pix-popover hidden" id="pixPopover" role="dialog" aria-label="Apoiar o Assistente Idle">
+            <div class="pix-pop-title">Apoiar o Assistente Idle</div>
+            <div class="pix-pop-sub">Copie a chave Pix:</div>
+            <div class="pix-key-row">
+              <code id="pixKey"></code>
+              <button type="button" class="btn sm primary" id="copyPix">Copiar</button>
+            </div>
+            <div class="pix-pop-status" id="pixStatus" role="status"></div>
+          </div>
+        </div>
+        <div class="more-wrap" id="moreWrap">
+          <button type="button" class="top-icon" id="btnMore" aria-expanded="false" aria-controls="moreMenu" aria-label="Mais opções" title="Mais opções" data-icon="more"></button>
+          <div class="top-popover more-menu hidden" id="moreMenu" role="menu" aria-label="Mais opções">
+            <div class="menu-sec menu-items">
+              <button type="button" class="menu-item" role="menuitem" id="btnAutomationSettings" data-open-settings="automation" data-icon="sliders" aria-haspopup="dialog">Configurações de automação</button>
+              <button type="button" class="menu-item" role="menuitem" data-open-settings="appearance" data-icon="palette" aria-haspopup="dialog">Aparência</button>
+              <button type="button" class="menu-item" role="menuitem" data-open-settings="display" data-icon="layout" aria-haspopup="dialog">Exibição</button>
+              <button type="button" class="menu-item" role="menuitem" id="btnJornadaPilot" data-icon="gamepad" aria-haspopup="dialog">Jornada PokeNex</button>
+            </div>
+            <div class="menu-sec hidden" id="settingsTheme">
+              <div class="menu-label" data-icon="palette">Tema</div>
+              <div class="swatch-row" id="themeSwatches" role="radiogroup" aria-label="Tema">
+                <button type="button" class="swatch theme-sw" data-theme-pick="marinho" role="radio" title="Tema Marinho" aria-label="Tema Marinho">Marinho</button>
+                <button type="button" class="swatch theme-sw" data-theme-pick="grafite" role="radio" title="Tema Grafite" aria-label="Tema Grafite">Grafite</button>
+                <button type="button" class="swatch theme-sw" data-theme-pick="oled" role="radio" title="Tema Preto OLED" aria-label="Tema Preto OLED">Preto OLED</button>
+                <button type="button" class="swatch theme-sw" data-theme-pick="contraste" role="radio" title="Tema Contraste" aria-label="Tema Contraste">Contraste</button>
+                <button type="button" class="swatch theme-sw" data-theme-pick="indigo" role="radio" title="Tema Índigo" aria-label="Tema Índigo">Índigo</button>
+                <button type="button" class="swatch theme-sw" data-theme-pick="floresta" role="radio" title="Tema Floresta" aria-label="Tema Floresta">Floresta</button>
+                <button type="button" class="swatch theme-sw" data-theme-pick="cobre" role="radio" title="Tema Cobre" aria-label="Tema Cobre">Cobre</button>
+              </div>
+              <label class="habitat-setting">Cenário do Pokémon
+                <select id="habitatStyle">
+                  <option value="off">Desempenho · sem cenário</option>
+                  <option value="still">Ilustrado · cenário estático</option>
+                  <option value="animated">Animado · cenário com partículas</option>
+                </select>
+              </label>
+            </div>
+            <div class="menu-sec hidden" id="settingsAccent">
+              <div class="menu-label accent-acc-label">Cor da <b id="accentAccName">Conta 1</b><button type="button" class="link-btn" id="btnAccentAll" title="Aplica esta cor a todas as contas">Usar em todas</button></div>
+              <div class="swatch-row" id="accentSwatches" role="radiogroup" aria-label="Cor de destaque da conta">
+                <button type="button" class="swatch accent-sw" data-accent-pick="azul" role="radio" title="Azul" aria-label="Destaque azul"></button>
+                <button type="button" class="swatch accent-sw" data-accent-pick="ciano" role="radio" title="Ciano" aria-label="Destaque ciano"></button>
+                <button type="button" class="swatch accent-sw" data-accent-pick="violeta" role="radio" title="Violeta" aria-label="Destaque violeta"></button>
+                <button type="button" class="swatch accent-sw" data-accent-pick="rosa" role="radio" title="Rosa" aria-label="Destaque rosa"></button>
+                <button type="button" class="swatch accent-sw" data-accent-pick="esmeralda" role="radio" title="Esmeralda" aria-label="Destaque esmeralda"></button>
+                <button type="button" class="swatch accent-sw" data-accent-pick="laranja" role="radio" title="Laranja" aria-label="Destaque laranja"></button>
+              </div>
+            </div>
+            <div class="menu-sec hidden" id="settingsBackdrop">
+              <div class="menu-label" data-icon="sparkles">Fundo</div>
+              <div class="bg-grid" id="bgSwatches" role="radiogroup" aria-label="Fundo">
+                <button type="button" class="bg-sw" data-bg-pick="liso" role="radio" title="Liso: só as cores do tema">Liso</button>
+                <button type="button" class="bg-sw" data-bg-pick="aurora" role="radio" title="Aurora">Aurora</button>
+                <button type="button" class="bg-sw" data-bg-pick="nebulosa" role="radio" title="Nebulosa">Nebulosa</button>
+                <button type="button" class="bg-sw" data-bg-pick="crepusculo" role="radio" title="Crepúsculo">Crepúsculo</button>
+                <button type="button" class="bg-sw" data-bg-pick="oceano" role="radio" title="Oceano">Oceano</button>
+                <button type="button" class="bg-sw" data-bg-pick="estrelas" role="radio" title="Estrelas">Estrelas</button>
+                <button type="button" class="bg-sw" data-bg-pick="custom" role="radio" title="Escolha as suas cores">Seu</button>
+              </div>
+              <div class="bg-group">Tipos de Pokémon</div>
+              <div class="bg-grid types" role="radiogroup" aria-label="Fundo por tipo">
+                <button type="button" class="bg-sw" data-bg-pick="normal" role="radio" title="Tipo Normal">Normal</button>
+                <button type="button" class="bg-sw" data-bg-pick="fogo" role="radio" title="Tipo Fogo">Fogo</button>
+                <button type="button" class="bg-sw" data-bg-pick="agua" role="radio" title="Tipo Água">Água</button>
+                <button type="button" class="bg-sw" data-bg-pick="planta" role="radio" title="Tipo Planta">Planta</button>
+                <button type="button" class="bg-sw" data-bg-pick="eletrico" role="radio" title="Tipo Elétrico">Elétrico</button>
+                <button type="button" class="bg-sw" data-bg-pick="gelo" role="radio" title="Tipo Gelo">Gelo</button>
+                <button type="button" class="bg-sw" data-bg-pick="lutador" role="radio" title="Tipo Lutador">Lutador</button>
+                <button type="button" class="bg-sw" data-bg-pick="venenoso" role="radio" title="Tipo Venenoso">Venenoso</button>
+                <button type="button" class="bg-sw" data-bg-pick="terra" role="radio" title="Tipo Terra">Terra</button>
+                <button type="button" class="bg-sw" data-bg-pick="voador" role="radio" title="Tipo Voador">Voador</button>
+                <button type="button" class="bg-sw" data-bg-pick="psiquico" role="radio" title="Tipo Psíquico">Psíquico</button>
+                <button type="button" class="bg-sw" data-bg-pick="inseto" role="radio" title="Tipo Inseto">Inseto</button>
+                <button type="button" class="bg-sw" data-bg-pick="pedra" role="radio" title="Tipo Pedra">Pedra</button>
+                <button type="button" class="bg-sw" data-bg-pick="fantasma" role="radio" title="Tipo Fantasma">Fantasma</button>
+                <button type="button" class="bg-sw" data-bg-pick="dragao" role="radio" title="Tipo Dragão">Dragão</button>
+                <button type="button" class="bg-sw" data-bg-pick="sombrio" role="radio" title="Tipo Sombrio">Sombrio</button>
+                <button type="button" class="bg-sw" data-bg-pick="aco" role="radio" title="Tipo Aço">Aço</button>
+                <button type="button" class="bg-sw" data-bg-pick="fada" role="radio" title="Tipo Fada">Fada</button>
+                <button type="button" class="bg-sw" data-bg-pick="pokebola" role="radio" title="Pokébola">Pokébola</button>
+              </div>
+              <div class="bg-custom hidden" id="bgCustom">
+                <label>Cor 1 <input type="color" id="bgC1" value="#8b5cf6" /></label>
+                <label>Cor 2 <input type="color" id="bgC2" value="#0ea5e9" /></label>
+                <select id="bgElem" aria-label="Desenho do fundo"><option value="">Sem desenho</option><option value="normal">Normal</option><option value="fogo">Fogo</option><option value="agua">Água</option><option value="planta">Planta</option><option value="eletrico">Elétrico</option><option value="gelo">Gelo</option><option value="lutador">Lutador</option><option value="venenoso">Venenoso</option><option value="terra">Terra</option><option value="voador">Voador</option><option value="psiquico">Psíquico</option><option value="inseto">Inseto</option><option value="pedra">Pedra</option><option value="fantasma">Fantasma</option><option value="dragao">Dragão</option><option value="sombrio">Sombrio</option><option value="aco">Aço</option><option value="fada">Fada</option><option value="pokebola">Pokébola</option><option value="estrelas">Estrelas</option></select>
+              </div>
+              <div class="mini-seg bg-int hidden" id="bgIntSeg" role="radiogroup" aria-label="Intensidade do fundo">
+                <button type="button" data-bgint-pick="sutil" role="radio">Sutil</button>
+                <button type="button" data-bgint-pick="medio" role="radio">Médio</button>
+                <button type="button" data-bgint-pick="forte" role="radio">Forte</button>
+              </div>
+              <div class="menu-hint">O fundo combina com o tema acima e continua sempre escuro.</div>
+            </div>
+            <div class="menu-sec hidden" id="settingsDisplay">
+              <div class="menu-label" data-icon="hud">Barra sobre o jogo</div>
+              <div class="mini-seg" id="hudPosSeg" role="radiogroup" aria-label="Posição da barra sobre o jogo">
+                <button type="button" data-hud-pos="top" role="radio">Em cima</button>
+                <button type="button" data-hud-pos="bottom" role="radio">Embaixo</button>
+                <button type="button" data-hud-pos="free" role="radio" title="Arraste a barra pela alça para qualquer ponto do jogo">Solta</button>
+                <button type="button" data-hud-pos="off" role="radio">Desligada</button>
+              </div>
+              <div class="menu-hint">Arraste pela alça ⠿ para soltar a barra onde quiser. Duplo clique na alça volta para cima.</div>
+              <div class="menu-label" data-icon="split" style="margin-top:8px;">Sidebar (Painel + Jogo)</div>
+              <div class="mini-seg" id="splitDockSeg" role="radiogroup" aria-label="Posição da sidebar no modo Painel + Jogo">
+                <button type="button" data-split-dock="left" role="radio">Esquerda</button>
+                <button type="button" data-split-dock="right" role="radio">Direita</button>
+                <button type="button" data-split-dock="hidden" role="radio">Removida</button>
+              </div>
+              <div class="menu-label" data-icon="layout" style="margin-top:8px;">Interface do jogo (zoom)</div>
+              <div class="mini-seg" id="wvScaleSeg" role="radiogroup" aria-label="Escala da interface do jogo embutido" title="Diminui os menus do jogo para sobrar mais mapa. O padrão é 70%.">
+                <button type="button" data-wv-scale="0" role="radio" title="Afasta o zoom só em telas baixas">Auto</button>
+                <button type="button" data-wv-scale="50" role="radio">50%</button>
+                <button type="button" data-wv-scale="60" role="radio">60%</button>
+                <button type="button" data-wv-scale="70" role="radio">70%</button>
+                <button type="button" data-wv-scale="80" role="radio">80%</button>
+                <button type="button" data-wv-scale="100" role="radio">100%</button>
+              </div>
+              <div class="mini-seg" id="wvLayoutSeg" role="radiogroup" aria-label="Layout preferido do jogo embutido">
+                <button type="button" data-wv-layout="auto" role="radio" title="Muda entre PC e celular conforme o espaço de cada tela">Layout automático</button>
+                <button type="button" data-wv-layout="desktop" role="radio" title="Mantém o layout de PC; telas estreitas podem rolar na horizontal">Layout de PC</button>
+                <button type="button" data-wv-layout="mobile" role="radio" title="Mantém o layout de celular com a escala selecionada">Layout de celular</button>
+              </div>
+            </div>
+            <div class="menu-sec hidden" id="settingsToast">
+              <div class="menu-label" data-icon="bell">Avisos flutuantes no Hub</div>
+              <label class="toast-toggle"><input type="checkbox" id="cToastEnabled" checked /> Exibir avisos no Hub</label>
+              <div class="mini-seg" id="toastPosSeg" role="radiogroup" aria-label="Posição dos avisos flutuantes">
+                <button type="button" data-toast-pos="top-right" role="radio">Topo dir.</button>
+                <button type="button" data-toast-pos="top-center" role="radio">Topo centro</button>
+                <button type="button" data-toast-pos="bottom-right" role="radio">Base dir.</button>
+                <button type="button" data-toast-pos="off" role="radio">Desligados</button>
+              </div>
+              <label class="toggle-item" id="settingsServerShiny"><input type="checkbox" id="cNotifyServerShiny" checked /> Notificar Shiny no servidor</label>
+            </div>
+            <div class="menu-sec hidden" id="settingsLayouts">
+              <div class="menu-label" data-icon="layout">Layouts salvos</div>
+              <div class="layout-row">
+                <select id="layoutSelect" aria-label="Layout salvo"><option value="">Escolha um layout</option></select>
+                <button type="button" class="icon-btn" id="btnLayoutSave" title="Salvar o layout atual com um nome" aria-label="Salvar layout" data-icon="save"></button>
+                <button type="button" class="icon-btn" id="btnLayoutDelete" title="Excluir o layout escolhido" aria-label="Excluir layout" data-icon="trash"></button>
+              </div>
+              <div class="layout-name-row hidden" id="layoutNameRow">
+                <input type="text" id="layoutName" maxlength="32" placeholder="Nome do layout" spellcheck="false" />
+                <button type="button" class="btn sm primary" id="btnLayoutNameOk">Salvar</button>
+              </div>
+            </div>
+            <div class="menu-sec menu-items">
+              <button type="button" class="menu-item" id="btnPinActivityMenu" role="menuitemcheckbox" aria-checked="false" data-icon="pin">Atividade fixa ao lado<kbd>A</kbd></button>
+              <button type="button" class="menu-item" id="btnMiniHud" role="menuitemcheckbox" aria-checked="false" data-icon="hud">Mini-HUD sempre visível<kbd>H</kbd></button>
+              <button type="button" class="menu-item" id="btnAwake" role="menuitemcheckbox" aria-checked="false" title="Impedir o Windows de suspender enquanto farma" data-icon="coffee">Manter o PC acordado</button>
+              <button type="button" class="menu-item" id="btnTray" role="menuitem" data-icon="tray">Minimizar para a bandeja</button>
+              <button type="button" class="menu-item" id="btnShortcuts" role="menuitem" data-icon="keyboard">Atalhos do teclado<kbd>?</kbd></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra de janelas: tudo que muda o jeito de ver as contas fica junto, do lado esquerdo -->
+    <div class="window-bar" id="windowBar">
+      <div class="segmented view-mode-buttons" role="group" aria-label="Modo de exibição">
+        <button type="button" class="seg-btn active" data-view="split" aria-pressed="true" title="Painel ao lado do jogo (tecla S)" data-icon="split"><span class="seg-label">Painel + Jogo</span></button>
+        <button type="button" class="seg-btn" data-view="grid" aria-pressed="false" title="As 4 telas do jogo em grade (tecla G)" data-icon="grid"><span class="seg-label">Grade</span></button>
+        <button type="button" class="seg-btn" data-view="panel-only" aria-pressed="false" title="Colunas personalizáveis da conta (tecla P)" data-icon="columns"><span class="seg-label">Painel da conta</span></button>
+        <button type="button" class="seg-btn" data-view="panels-grid" aria-pressed="false" title="As 4 contas em cartões lado a lado (tecla C)" data-icon="cards"><span class="seg-label">Resumo das contas</span></button>
+      </div>
+      <select id="viewModeSelect" class="view-mode-select" aria-label="Modo de exibição">
+        <option value="split">Painel + Jogo</option>
+        <option value="grid">Grade</option>
+        <option value="panel-only">Painel da conta</option>
+        <option value="panels-grid">Resumo das contas</option>
+      </select>
+
+      <div class="wb-group" data-wb="split" role="group" aria-label="Posição da sidebar">
+        <span class="grid-tb-label">Sidebar</span>
+        <button type="button" class="grid-tb-btn" data-split-dock="left" title="Sidebar à esquerda">Esquerda</button>
+        <button type="button" class="grid-tb-btn" data-split-dock="right" title="Sidebar à direita">Direita</button>
+        <button type="button" class="grid-tb-btn" data-split-dock="hidden" title="Remover sidebar no modo Painel + Jogo">Remover</button>
+      </div>
+      <div class="wb-group" data-wb="grid">
+        <button type="button" class="grid-tb-btn layout-trigger" popovertarget="gridLayoutMenu" data-icon="layout">Layout <b id="gridLayoutName">2x2</b></button>
+      </div>
+      <div id="gridLayoutMenu" class="layout-menu" popover="auto" role="group" aria-label="Organizar grade">
+      <div class="layout-choices" role="group" aria-label="Layout da grade">
+        <button type="button" class="grid-tb-btn" data-grid-layout="2x2" title="Quatro telas iguais">2x2</button>
+        <button type="button" class="grid-tb-btn" data-grid-layout="focus" title="A conta selecionada fica em destaque e as outras ficam ao lado">Destaque 1+3</button>
+        <button type="button" class="grid-tb-btn" data-grid-layout="cols" title="Todas lado a lado">Colunas</button>
+        <button type="button" class="grid-tb-btn" data-grid-layout="rows" title="Todas empilhadas">Linhas</button>
+      </div>
+      <div class="layout-summary" role="group" aria-label="Posição do resumo">
+        <span class="layout-caption">Posição do resumo</span>
+        <button type="button" class="grid-tb-btn" data-grid-summary="right" title="Resumo à direita em todas as contas (cada conta pode mudar no próprio resumo)">Direita</button>
+        <button type="button" class="grid-tb-btn" data-grid-summary="left" title="Resumo à esquerda em todas as contas">Esquerda</button>
+        <button type="button" class="grid-tb-btn" data-grid-summary="bottom" title="Resumo embaixo do jogo em todas as contas">Embaixo</button>
+        <button type="button" class="grid-tb-btn" data-grid-summary="off" title="Esconde o resumo em todas as contas (o jogo ocupa a tela toda)">Ocultar</button>
+      </div>
+      <div class="layout-density">
+        <label for="btnGridSummaryDensity">Detalhes do resumo</label>
+        <button type="button" class="grid-tb-btn" id="btnGridSummaryDensity" title="Alternar entre visão resumida e completa em todas as contas">Resumido</button>
+      </div>
+      <span class="grid-tb-hint" id="gridHint"></span>
+      <button type="button" class="grid-tb-btn" id="btnGridReset" title="Volta para 2x2, ordem 1 a 4 e todas visíveis">Restaurar grade padrão</button>
+      </div>
+      <div class="wb-group" role="group" aria-label="Ordem das contas">
+        <span class="grid-tb-label">Ordem</span>
+        <select id="accSortSelect" class="acc-sort-sel" aria-label="Ordenar contas" title="Organiza a ordem visual das contas sem alterar os vínculos 1 a 4">
+          <option value="manual">Manual</option>
+          <option value="level">Nível (Treinador)</option>
+          <option value="pokeLevel">Nível (Pokémon)</option>
+          <option value="xp">XP/h</option>
+          <option value="profit">Lucro/h</option>
+          <option value="name">Nome (A-Z)</option>
+        </select>
+      </div>
+      <details class="monitor-display" id="monitorDisplay">
+        <summary class="grid-tb-btn">Exibir</summary>
+        <div class="monitor-display-options">
+          <fieldset id="monitorDisplayOptions"><legend>Dados nas telas das contas</legend></fieldset>
+          <fieldset id="hubDisplayOptions">
+            <legend>Interface</legend>
+            <label><input type="checkbox" data-hub-region="actions" checked /> Botões dos cartões da Grade</label>
+            <label><input type="checkbox" data-hub-region="topbar" checked /> Barra superior</label>
+            <label><input type="checkbox" data-hub-region="windowbar" checked /> Barra de modos e layout</label>
+          </fieldset>
+        </div>
+      </details>
+      <div class="wb-group" id="gridHiddenWrap" data-wb="grid" hidden>
+        <span class="grid-tb-label">Ocultas</span>
+        <span class="grid-tb-chips" id="gridHiddenChips"></span>
+      </div>
+      <div class="wb-group wb-end" data-wb="grid">
+        <button type="button" class="grid-tb-btn" id="btnGridMuteAll" title="Silencia ou liga o som de todas as telas de jogo">Silenciar todas</button>
+      </div>
+    </div>
+
+    <div class="window-bar-restore" id="windowBarRestore" hidden>
+      <button type="button" class="grid-tb-btn" id="btnRestoreWindowBar" aria-controls="windowBar">Mostrar barra de modos e layout</button>
+    </div>
+
+    <div class="update-banner hidden" id="updateBanner" role="status" aria-live="polite">
+      <span class="update-banner-icon" id="updateBannerIcon" aria-hidden="true">⬇</span>
+      <div class="update-banner-text">
+        <strong id="updateBannerTitle">Nova versão disponível</strong>
+        <span id="updateBannerSub"></span>
+      </div>
+      <div class="update-banner-actions">
+        <button type="button" class="btn sm primary" id="btnBannerInstall">Atualizar agora</button>
+        <button type="button" class="btn sm" id="btnBannerNotes">Novidades</button>
+        <button type="button" class="btn sm update-banner-later" id="btnBannerLater">Depois</button>
+      </div>
+    </div>
+
+    <div class="bf-banner hidden" id="blackFridayBanner" role="status" aria-live="polite">
+      <span class="bf-badge" id="blackFridayPct">50% OFF</span>
+      <span class="bf-text" id="blackFridayText">Black Friday ativa no servidor</span>
+      <span class="bf-timer" id="blackFridayTimer"></span>
+      <button type="button" class="banner-close" id="btnCloseBfBanner" title="Fechar aviso" aria-label="Fechar aviso Black Friday">×</button>
+    </div>
+
+    <main class="workspace mode-split" id="workspace">
+      <button type="button" class="split-pane-reopen hidden" id="btnReopenControlPane" title="Mostrar sidebar de controle">Mostrar Painel</button>
+      <section class="control-pane">
+        <div class="acc-header">
+          <div class="acc-header-top">
+            <div class="acc-header-title">
+              <h2 id="hdrNick">Conta 1</h2>
+              <span class="status-pill" id="hdrStatus">OFFLINE</span>
+            </div>
+            <div class="acc-header-right">
+              <button type="button" class="btn sm" id="btnProbGuide" title="Guia de probabilidades da conta e placar de rolagens">Probabilidades</button>
+              <button type="button" class="btn sm" id="btnOpenWeb">Painel Web</button>
+            </div>
+          </div>
+          <div class="trainer-line" id="hdrTrainerLine">Carregando conta...</div>
+          <div class="acc-intel-bar hidden" id="accIntelBar">
+            <span class="intel-pill seasonal hidden" id="seasonalBadge"></span>
+            <span class="intel-pill cap hidden" id="capBadge"></span>
+            <span class="intel-pill health hidden" id="serverHealthBadge"></span>
+            <span class="prob-alerts-host hidden" id="probAlertsHost"></span>
+          </div>
+          <div class="acc-actions">
+            <button type="button" class="btn primary" id="btnStartHeadless">Iniciar Headless</button>
+            <button type="button" class="btn teal" id="btnToggleEmbedded">Abrir no Embutido</button>
+            <button type="button" class="btn" id="btnPause">Pausar</button>
+            <button type="button" class="btn sm claim-btn" id="btnClaimAll" title="Resgatar passe, sacrifício e recompensas pendentes">Resgatar tudo</button>
+          </div>
+        </div>
+
+        <div class="subtabs" id="subtabs">
+          <button type="button" class="subtab active" data-subtab="overview" draggable="true">Visão geral</button>
+          <button type="button" class="subtab" data-subtab="assistant" draggable="true">Assistente</button>
+          <button type="button" class="subtab" data-subtab="automation" draggable="true">Automação</button>
+          <button type="button" class="subtab" data-subtab="connections" draggable="true">Conexões</button>
+          <button type="button" class="subtab" data-subtab="lives" draggable="true">Lives</button>
+          <button type="button" class="subtab" data-subtab="activity" draggable="true">Atividade<span class="subtab-badge hidden" id="activityBadge"></span></button>
+          <span class="subtab-tools">
+            <button type="button" class="icon-btn" id="btnPinActivity" title="Fixar a Atividade numa coluna ao lado (tecla A)" aria-label="Fixar a Atividade ao lado" aria-pressed="false" data-icon="pin"></button>
+            <button type="button" class="icon-btn" id="btnPopoutTab" title="Soltar esta aba numa janela própria" aria-label="Soltar esta aba numa janela" data-icon="external"></button>
+          </span>
+        </div>
+
+        <div class="pane-scroll">
+          <!-- VISÃO GERAL -->
+          <div id="tab-overview" class="tab-panel">
+            <div class="mode-warn-banner hidden" id="modeWarnBanner" role="alert"></div>
+            <dl class="overview-summary" id="overviewSummary" aria-label="Resumo da conta"></dl>
+            <div class="card" data-card="poke">
+              <h3>Pokémon ativo e hunt</h3>
+              <div class="poke-row">
+                <div class="poke-sprite" id="pokeSprite">?</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <strong id="pokeName" style="font-size:14.5px;">Aguardando Pokémon</strong>
+                    <span id="pokeHpTxt" style="font-size:11px;color:var(--muted);">0 / 0 HP</span>
+                  </div>
+                  <div class="hp-track"><div class="hp-fill" id="pokeHpFill" style="width:0%"></div></div>
+                  <div class="hunt-note" id="huntLine">Hunt atual: -</div>
+                  <div class="hunt-guide-badge" id="huntGuideLine"></div>
+                  <details class="hunt-rank-acc hidden" id="huntRankAcc">
+                    <summary>Ranking /hunt nativo</summary>
+                    <div class="hunt-rank-list" id="huntRankingList"></div>
+                  </details>
+                </div>
+              </div>
+              <div class="active-stats-row hidden" id="activeStatsRow">
+                <div class="active-stat-badges" id="activeStatBadges"></div>
+                <div class="active-quick-controls">
+                  <select id="quickTeamSelect" aria-label="Trocar Pokémon ativo" title="Trocar Pokémon ativo da equipe"></select>
+                  <button type="button" class="btn sm" id="btnQuickZMove" title="Alternar Z-Move Físico ou Especial">Z-Move</button>
+                </div>
+              </div>
+              <div class="hunt-intel-box hidden" id="huntIntelBox">
+                <div class="intel-mini-grid">
+                  <div class="intel-mini hidden" id="pityShinyBox"></div>
+                  <div class="intel-mini hidden" id="eggStepBox"></div>
+                  <div class="intel-mini hidden" id="outlandTierBox">
+                    <span class="intel-mini-lbl">Outland Tier</span>
+                    <div class="outland-tier-ctrl">
+                      <select id="outlandTierSel" aria-label="Selecionar Tier da Outland"></select>
+                      <small id="outlandTierHint"></small>
+                    </div>
+                  </div>
+                </div>
+                <div class="bestiary-box hidden" id="bestiaryBox"></div>
+              </div>
+              <div class="incubator-box hidden" id="incubatorBox"></div>
+              <div class="hunt-row">
+                <input type="text" id="huntSelect" list="huntOptions" autocomplete="off" spellcheck="false" placeholder="Buscar hunt" aria-label="Buscar hunt por nome" />
+                <datalist id="huntOptions"></datalist>
+                <button type="button" class="btn" id="btnChangeHunt">Trocar hunt</button>
+                <button type="button" class="btn center-btn" id="btnGoCenter" title="Ir para o Centro Médico (disponível ao sair de combate, mesma contagem da troca de hunt)">Centro Médico</button>
+              </div>
+              <div class="pending-hunt-bar hidden" id="pendingHuntBar">
+                <span id="pendingHuntText"></span>
+                <button type="button" class="btn sm" id="btnCancelPendingHunt">Cancelar</button>
+              </div>
+            </div>
+
+            <div class="card" data-card="buffs" id="ovBuffsCard">
+              <div class="card-head-row">
+                <h3>Buffs das lives</h3>
+                <div class="bview-seg" role="radiogroup" aria-label="Como mostrar os buffs"><button type="button" data-bview-pick="flat" role="radio">Flat</button><button type="button" data-bview-pick="detalhe" role="radio">Detalhado</button></div>
+                <button type="button" class="btn sm" id="btnOvGoLives" title="Abrir a aba Lives com canais e o gestor de buffs">Ver lives</button>
+              </div>
+              <div class="lb-box" id="ovBuffs"><span class="hint-text">Conecte a conta para ver os buffs.</span></div>
+              <div class="pbuffs-host" id="ovBuffsFlat"></div>
+            </div>
+
+            <div class="card collection-card" id="collectionCard" data-card="collection">
+              <div class="card-head-row">
+                <h3>Pokédex &amp; Top Catch</h3>
+                <div class="col-head-tools">
+                  <span class="col-mode-pill" id="colModePill" title="Objetivo de coleção. Muda em Automação, no card Hunt e objetivo"></span>
+                  <span class="tc-timer-pill" id="tcTimer" title="Tempo restante da semana atual do evento Top Catch (reseta domingo 00h Brasília)">Sem dados</span>
+                  <button type="button" class="btn sm" id="btnRefreshTopCatch" title="Atualizar lista semanal e ranking do Top Catch">↻</button>
+                </div>
+              </div>
+              <div class="tc-grid">
+                <div class="tc-stat">
+                  <span>Top Catch (semana)</span>
+                  <b id="tcCount">0</b>
+                  <small id="tcCountSub">conecte para sincronizar</small>
+                </div>
+                <div class="tc-stat">
+                  <span>Ranking Top Catch</span>
+                  <b id="tcRank">-</b>
+                  <small id="tcRankSub">sem ranking</small>
+                </div>
+              </div>
+              <div class="tc-milestone">
+                <div class="tc-milestone-head">
+                  <span id="tcMilestoneTxt">Marco: 0 / 10</span>
+                  <span id="tcMilestoneReward">30m XP</span>
+                </div>
+                <div class="tc-bar"><div class="tc-bar-fill" id="tcMilestoneFill" style="width:0%"></div></div>
+              </div>
+              <div class="col-dex-line" id="dexSummary">Pokédex: conecte para carregar hunts liberadas</div>
+              <div class="col-status hidden" id="colStatusLine"></div>
+              <div class="evo-dex-box hidden" id="evolutionDexBox"></div>
+            </div>
+
+            <div class="card" data-card="perf">
+              <div class="card-head-row">
+                <h3>Desempenho e eficiência</h3>
+                <button type="button" class="btn sm" id="btnResetStats" title="Zerar contadores e drops desta sessão">Zerar sessão</button>
+              </div>
+              <div class="hero-kpis" id="heroKpis"></div>
+              <div class="kpis">
+                <div class="kpi green"><div class="lbl">Abates</div><div class="val" id="kKills">0</div><div class="sub" id="kKillsSub">0/min</div></div>
+                <div class="kpi"><div class="lbl">XP na sessão</div><div class="val" id="kXp">0</div><div class="sub" id="kXpSub">0/h</div></div>
+                <div class="kpi amber"><div class="lbl">Lucro na sessão</div><div class="val" id="kGold">0</div><div class="sub" id="kGoldSub">0/h</div></div>
+                <div class="kpi purple"><div class="lbl">Capturas</div><div class="val" id="kCaps">0</div><div class="sub" id="kCapsSub">0 shinies · 0 bolas</div></div>
+              </div>
+              <div class="eff-grid" id="effGrid">
+                <div class="eff-chip"><span>Tempo / abate</span><b id="eAvgKill">-</b><small id="eAvgKillSub">0/min</small></div>
+                <div class="eff-chip catch-hi"><span>Capturas / abate</span><b id="eCapKill">-</b><small id="eCapKillSub">sem amostras</small></div>
+                <div class="eff-chip"><span>Bolas / captura</span><b id="eBallCap">-</b><small id="eBallCapSub">0% acerto</small></div>
+                <div class="eff-chip"><span>Sobrevivência</span><b id="eSurv">0 poções · 0 revives</b><small id="eSurvSub">0 mortes</small></div>
+              </div>
+              <div class="session-rolls-strip hidden" id="sessionRollsStrip"></div>
+              <div class="records-strip hidden" id="recordsStrip"></div>
+            </div>
+
+            <div class="card" id="dropsCard" data-card="drops">
+              <div class="card-head-row">
+                <h3>Drops da sessão</h3>
+                <span class="focus-badge" id="dropsFocusBadge">XP / Gold / Shiny</span>
+              </div>
+              <div class="drop-filter-bar" id="dropFilterBar">
+                <button type="button" class="filter-pill active" data-drop-cat="outland">Outland</button>
+                <button type="button" class="filter-pill active" data-drop-cat="unova">Ovo Shiny</button>
+                <button type="button" class="filter-pill active" data-drop-cat="boss">Boss</button>
+                <button type="button" class="filter-pill" data-drop-cat="stone" title="Pedras de evolução comuns (Fire, Water, Thunder...)">Stones</button>
+                <button type="button" class="filter-pill active" data-drop-cat="other">Outros</button>
+                <button type="button" class="filter-pill restore hidden" id="btnRestoreDrops">Mostrar ocultos</button>
+              </div>
+              <div class="drops-grid" id="dropsGrid"></div>
+              <div class="recent-drops" id="recentDropsList"></div>
+            </div>
+
+            <div class="card" data-card="inv">
+              <h3>Mochila</h3>
+              <div class="inv-grid" id="invGrid"></div>
+              <details class="util-acc">
+                <summary>Descartar item</summary>
+                <div class="util-acc-body">
+                  <div class="util-inline-grp">
+                    <input type="text" id="bagDiscardId" placeholder="ID do item" aria-label="ID do item para descartar" />
+                    <input type="number" id="bagDiscardQty" min="1" value="1" placeholder="Qtd" aria-label="Quantidade para descartar" />
+                    <button type="button" class="btn sm danger" id="btnBagDiscard">Descartar item</button>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div class="card" data-card="quick">
+              <h3>Ações rápidas</h3>
+              <div class="quick-grid">
+                <button type="button" class="btn" id="btnRestockNow">Repor itens</button>
+                <button type="button" class="btn" id="btnPassNow">Resgatar passe</button>
+                <button type="button" class="btn" id="btnPreyNow">Rolar Prey</button>
+                <button type="button" class="btn" id="btnLivesNow">Coletar das lives</button>
+              </div>
+            </div>
+
+            <div class="card" id="eventsMetaCard" data-card="events">
+              <h3>Eventos, Bosses &amp; PvP</h3>
+              <div class="intel-tabs" id="eventsTabs" role="tablist" aria-label="Seções de eventos e meta">
+                <button type="button" class="intel-tab active" data-intel-tab="agenda" role="tab" aria-selected="true">Agenda</button>
+                <button type="button" class="intel-tab" data-intel-tab="tower" role="tab" aria-selected="false">Torre Eterna</button>
+                <button type="button" class="intel-tab" data-intel-tab="bosses" role="tab" aria-selected="false">Bosses</button>
+                <button type="button" class="intel-tab" data-intel-tab="safari" role="tab" aria-selected="false">Safari &amp; Místico</button>
+                <button type="button" class="intel-tab" data-intel-tab="gyms" role="tab" aria-selected="false">Ginásios</button>
+                <button type="button" class="intel-tab" data-intel-tab="pvp" role="tab" aria-selected="false">PvP Meta</button>
+              </div>
+              <div class="intel-pane" data-intel-pane="agenda" id="intelAgendaPane"></div>
+              <div class="intel-pane hidden" data-intel-pane="tower" id="intelTowerPane"></div>
+              <div class="intel-pane hidden" data-intel-pane="bosses" id="intelBossesPane"></div>
+              <div class="intel-pane hidden" data-intel-pane="safari" id="intelSafariPane"></div>
+              <div class="intel-pane hidden" data-intel-pane="gyms" id="intelGymsPane"></div>
+              <div class="intel-pane hidden" data-intel-pane="pvp" id="intelPvpPane"></div>
+            </div>
+          </div>
+
+          <!-- AUTOMAÇÃO -->
+          <!-- ASSISTENTE -->
+          <div id="tab-assistant" class="tab-panel hidden">
+            <div id="assistantRoot" class="assistant-root"></div>
+          </div>
+
+          <div id="tab-automation" class="tab-panel hidden">
+            <div class="cfg-scope-bar" id="cfgScopeBar">
+              <span class="scope-badge acc" id="cfgScopeBadge" data-icon="user">Só a Conta 1</span>
+              <span class="scope-hint">As alterações são salvas automaticamente.</span>
+              <button type="button" class="btn sm" id="btnCopyCfg" aria-haspopup="dialog" data-icon="copy">Copiar para outras contas</button>
+            </div>
+            <div class="card" id="presetsCard" data-card="presets">
+              <h3>Perfis de Farm (Presets)</h3>
+              <div class="preset-bar" id="presetBar">
+                <button type="button" class="btn sm" data-farm-preset="topcatch" title="Objetivo Top Catch, captura ativa, Ultra/auto e troca automática de /hunt">Top Catch</button>
+                <button type="button" class="btn sm" data-farm-preset="outland" title="Foco em ouro, economia de bolas, craft de Ovo Shiny, otimização de Bike/Casas e renovação de anúncios">Outland Lucro</button>
+                <button type="button" class="btn sm" data-farm-preset="shiny" title="Foco em Shiny/h, captura com Ultra Ball, craft de Ovo Shiny e entrada no Místico">Shiny &amp; Safari</button>
+                <button type="button" class="btn sm" data-farm-preset="afk" title="Reserva mínima alta (250k), estoque reforçado de poções e revives, standby no erro 4001">Madrugada AFK</button>
+              </div>
+              <div class="preset-custom-row">
+                <input type="text" id="presetCustomName" maxlength="24" placeholder="Salvar config atual como perfil..." spellcheck="false" aria-label="Nome do perfil customizado" />
+                <button type="button" class="btn sm primary" id="btnSavePreset">Salvar perfil</button>
+              </div>
+              <div class="preset-custom-list" id="presetCustomList"></div>
+            </div>
+            <div class="card" data-card="hunt">
+              <h3>Hunt e objetivo</h3>
+              <div class="cfg-group-title">Objetivo de coleção</div>
+              <div class="col-mode-row" id="colModeRow" role="group" aria-label="Objetivo de farm">
+                <button type="button" class="col-mode-btn active" data-col-mode="off">Normal</button>
+                <button type="button" class="col-mode-btn" data-col-mode="pokedex">Completar Pokédex</button>
+                <button type="button" class="col-mode-btn" data-col-mode="topcatch">Top Catch</button>
+                <button type="button" class="col-mode-btn" data-col-mode="bestiary">Bestiário</button>
+                <button type="button" class="col-mode-btn" data-col-mode="team-pvp">Time PvP</button>
+              </div>
+              <div class="col-focus-row" id="colFocusRow">
+                <label for="colFocusSelect">Trajeto (/hunt)</label>
+                <select id="colFocusSelect">
+                  <option value="xp">XP/h (/hunt)</option>
+                  <option value="ouro">Ouro/h (/hunt)</option>
+                  <option value="shiny">Shiny/h (/hunt)</option>
+                  <option value="otimizado">Otimizado: XP + captura (/hunt)</option>
+                  <option value="fast">Mais rápido (menor nível da hunt)</option>
+                </select>
+              </div>
+              <div class="cfg-group-title">Troca automática de /hunt</div>
+              <div class="col-mode-row" id="huntGuideRow" role="group" aria-label="Troca automática de /hunt">
+                <button type="button" class="col-mode-btn" data-guide-mode="off" title="Desliga o acompanhamento do /hunt e o objetivo de coleção: o bot não troca nem sugere hunt sozinho">Desligar</button>
+                <button type="button" class="col-mode-btn" data-guide-mode="notify" title="Só avisa quando o /hunt recomenda outro mapa">Só avisar</button>
+                <button type="button" class="col-mode-btn" data-guide-mode="auto" title="Troca de hunt sozinho, sempre fora de combate">Trocar sozinho</button>
+              </div>
+              <div class="col-focus-row">
+                <label for="cGuideSource">Opções do Guia</label>
+                <select id="cGuideSource">
+                  <option value="extension">Seguir opções da extensão no jogo</option>
+                  <option value="hub">Usar só o cálculo do Hub</option>
+                </select>
+              </div>
+              <div class="hint-text" id="huntGuideHint"></div>
+              <div class="hint-text" id="huntGuideControlStatus" aria-live="polite"></div>
+            </div>
+
+            <div class="card" data-card="routines">
+              <h3>Rotinas automáticas</h3>
+              <div class="toggle-list" id="cfgToggles">
+                <div class="cfg-group-title">Farm</div>
+                <label class="toggle-item with-sub"><input type="checkbox" id="cCaidos" /><span class="toggle-copy"><span>Capturar Pokémon caídos</span><span class="toggle-sub">O shiny é sorteado no arremesso: toda bola jogada é uma chance (funciona também no Modo Economia do jogo com 0% GPU)</span></span></label>
+                <label class="toggle-item"><input type="checkbox" id="cNativeHeal" /> Usar cura e Revive do jogo</label>
+                <label class="toggle-item"><input type="checkbox" id="cRestock" /> Repor itens no mercado</label>
+                <p class="hint-text" id="restockActivity"></p>
+                <label class="toggle-item"><input type="checkbox" id="cPass" /> Resgatar o passe diário</label>
+                <label class="toggle-item"><input type="checkbox" id="cPrey" /> Rolar o Prey diário</label>
+                <label class="toggle-item">Escolha do Prey <select id="cPreySelection"><option value="unlocked">Hunt atual, depois melhor hunt liberada</option><option value="current">Só a espécie da hunt atual</option><option value="manual">Rolar e deixar a escolha manual</option></select></label>
+                <label class="toggle-item"><input type="checkbox" id="cIncubator" /> Chocar ovos da mochila nos slots livres</label>
+                <label class="toggle-item">Priorizar ovo <select id="cIncubatorFirst"><option value="shiny">Shiny</option><option value="p4">P4</option><option value="p3">P3</option><option value="p2">P2</option></select></label>
+                <label class="toggle-item"><input type="checkbox" id="cAutoSeasonalSwap" /> Auto-troca para Pokémon do Dia Sazonal (Mapa)</label>
+                <label class="toggle-item"><input type="checkbox" id="cAutoTeamManage" /> Auto-gestão da equipe (teto Nv+5 exceto Starter / HP baixo / fraqueza)</label>
+                <label class="toggle-item"><input type="checkbox" id="cRevivePotionCombo" checked /> Usar Poção logo após Revive normal (205 = 10% HP)</label>
+                <label class="toggle-item"><input type="checkbox" id="cAutoPokedexEvolve" /> Auto-evoluir espécies pendentes na Pokédex</label>
+                <label class="toggle-item"><input type="checkbox" id="cTopCatchPreferEasyStage" checked /> Preferir estágios mais fáceis no Top Catch</label>
+                <label class="toggle-item with-sub"><input type="checkbox" id="cPvpQueue" /><span class="toggle-copy"><span>Ficar na fila do PvP ranqueado</span><span class="toggle-sub">Entra na fila e volta depois de cada partida, respeitando a espera do jogo. Funciona sem VIP; o resultado de cada partida vai para o registro.</span></span></label>
+                <label class="toggle-item with-sub"><input type="checkbox" id="cPvpMonitor" checked /><span class="toggle-copy"><span>Monitor de PvP: parar a fila se começar a perder demais</span><span class="toggle-sub">Vitória rende mais PR do que a derrota tira (cerca de +13 e -9). O monitor calcula, com as partidas da sessão, quantas derrotas seguidas já passam do normal e para a fila antes do prejuízo crescer. Para recomeçar, desligue e ligue a fila.</span></span></label>
+                <div class="field"><label for="cPvpMonitorLevel">Sensibilidade do monitor de PvP</label>
+                  <select id="cPvpMonitorLevel">
+                    <option value="cauteloso">Cauteloso (para cedo)</option>
+                    <option value="equilibrado" selected>Equilibrado</option>
+                    <option value="tolerante">Tolerante (aguenta mais sequência ruim)</option>
+                  </select>
+                </div>
+                <label class="toggle-item with-sub"><input type="checkbox" id="cBallEconomy" /><span class="toggle-copy"><span>Economizar Pokébolas</span><span class="toggle-sub warn">Pode deixar escapar shiny: o shiny é sorteado no arremesso e bola mais fraca segura menos. Desligado, todo Pokémon de nível alto recebe Ultra Ball.</span></span></label>
+                <label class="toggle-item">Teto em gold por arremesso comum (0 = sem limite) <input type="number" id="cBallMaxGoldPerThrow" min="0" max="1000000" value="0" /></label>
+                <div class="cfg-group-title">Otimização e Economia</div>
+                <label class="toggle-item"><input type="checkbox" id="cAutoCraftShinyEgg" checked /> Fabricar Ovo Shiny ao juntar 10 fragmentos</label>
+                <label class="toggle-item"><input type="checkbox" id="cAutoSacrificeRedeem" /> Resgatar barra de Sacrifício automaticamente</label>
+                <label class="toggle-item"><input type="checkbox" id="cAutoOferendaOnFull" /> Girar Oferenda com 5 Pokémon elegíveis do mesmo tipo quando o Depot estiver em alerta</label>
+                <p class="hint-text" id="autoOferendaActivity"></p>
+                <label class="toggle-item"><input type="checkbox" id="cAutoOptimizeGear" /> Equipar melhor Bicicleta e otimizar Casas</label>
+                <label class="toggle-item"><input type="checkbox" id="cAutoExtendListings" /> Renovar anúncios do mercado antes de expirar</label>
+                <div class="cfg-group-title">Eventos automáticos</div>
+                <label class="toggle-item"><input type="checkbox" id="cAutoRaidEnroll" /> Inscrever automaticamente na Raid (segunda 16h)</label>
+                <label class="toggle-item"><input type="checkbox" id="cAutoRaidTeam" /> Enviar melhor equipe na Raid automaticamente (segunda)</label>
+                <label class="toggle-item"><input type="checkbox" id="cAutoShowdownEnroll" /> Inscrever automaticamente no Showdown (quarta 20h)</label>
+                <label class="toggle-item"><input type="checkbox" id="cAutoMisticoEnter" /> Entrar no Místico automaticamente quando disponível</label>
+                <div class="toggle-item toggle-with-select">
+                  <label class="toggle-inline-chk"><input type="checkbox" id="cAutoBossEnabled" /> <span>Auto-Boss na rotação das 18h BRT</span></label>
+                  <select id="cAutoBossPrize" aria-label="Prêmio do Auto-Boss">
+                    <option value="mega">Fragmento Mega</option>
+                    <option value="tm">TM</option>
+                    <option value="tickets">Tickets</option>
+                  </select>
+                </div>
+                <label class="toggle-item"><input type="checkbox" id="cAutoSafariSmart" /> Auto-Safari inteligente (6x tickets com Lure + Twitch + Kick)</label>
+                <label class="toggle-item">Reserva de Safari Tickets <input type="number" id="cAutoSafariReserveTickets" min="0" max="9999" value="0" /></label>
+                <div class="toggle-item toggle-with-select">
+                  <label class="toggle-inline-chk"><input type="checkbox" id="cAutoTowerEnabled" /> <span>Auto-Torre Eterna diária (1x/dia, 18h BRT)</span></label>
+                  <select id="cAutoTowerTarget" aria-label="Alvo da Auto-Torre Eterna">
+                    <option value="auto">Alvo seguro (auto)</option>
+                    <option value="10">Andar 10 (1 token)</option>
+                    <option value="20">Andar 20 (2 tokens)</option>
+                    <option value="30">Andar 30 (3 tokens)</option>
+                    <option value="40">Andar 40 (4 tokens)</option>
+                    <option value="50">Andar 50 (5 tokens)</option>
+                    <option value="60">Andar 60 (6 tokens)</option>
+                    <option value="100">Torre inteira 100 (10 tokens)</option>
+                  </select>
+                </div>
+                <label class="toggle-item"><input type="checkbox" id="cAutoTowerTeamSwap" checked /> Reordenar equipe automaticamente na Torre (HP e matchup)</label>
+                <label class="toggle-item"><input type="checkbox" id="cAutoTowerAvoidNearReset" checked /> Evitar entrar na Torre faltando &lt; 30 min para virar 18h</label>
+                <label class="toggle-item with-sub"><span class="toggle-copy"><span>Reservar Boss Tokens mínimos para Raid</span></span><input type="number" id="cAutoTowerReserveTokens" min="0" max="999" value="0" style="width:72px;" aria-label="Reservar Boss Tokens mínimos" /></label>
+                <div class="cfg-group-title">Lives</div>
+                <label class="toggle-item"><input type="checkbox" id="cLives" /> Coletar recompensas de lives</label>
+                <label class="toggle-item with-sub"><input type="checkbox" id="cLiveStreak" /><span class="toggle-copy"><span>Contar a sequência de lives (Twitch)</span><span class="toggle-sub">Assiste os primeiros 15 min de cada live no player real da Twitch, invisível, em 160p e sem som</span></span></label>
+                <label class="toggle-item"><input type="checkbox" id="cLiveFollow" /> Seguir automaticamente os canais das lives</label>
+                <label class="toggle-item"><input type="checkbox" id="cLiveSmart" /> Balancear buffs das lives até a meta</label>
+                <label class="toggle-item"><input type="checkbox" id="cLiveSyncPlatforms" /> Sincronizar ordem dos buffs entre Kick e Twitch</label>
+                <div class="cfg-group-title">Conexão</div>
+                <label class="toggle-item with-sub" title="Corta o feed de campo no servidor no modo Headless (economiza banda, mas o bot passa a achar os caídos pelos eventos de batalha e pode perder alguns; no jogo embutido o Modo Economia visual já preserva a captura com 0% GPU)"><input type="checkbox" id="cEconomy" /><span class="toggle-copy"><span>Ativar economia do servidor</span><span class="toggle-sub warn">Limita: corta o feed de campo no Headless e acha os caídos pelo fallback de batalha (pode perder alguns)</span></span></label>
+                <label class="toggle-item with-sub"><input type="checkbox" id="cEconomyPingOnly" /><span class="toggle-copy"><span>Só enviar ping no modo economia</span><span class="toggle-sub warn">Limita: pausa captura, restock, passe, prey e /hunt (mantém só a conexão viva e as lives)</span></span></label>
+                <label class="toggle-item"><input type="checkbox" id="cStandby" /> Entrar em espera no erro 4001</label>
+              </div>
+              <div class="mode-warn-box" id="cfgModeWarnBox"></div>
+            </div>
+
+            <div class="card" data-card="prefs">
+              <h3>Preferências e limites</h3>
+              <div class="form-grid" id="cfgFields">
+                <div class="cfg-group-title">Captura e mercado</div>
+                <div class="field"><label for="cBall">Bola dos arremessos</label>
+                  <select id="cBall">
+                    <option value="auto">Automática (pelo gold)</option>
+                    <option value="poke">Poké Ball</option>
+                    <option value="great">Great Ball</option>
+                    <option value="super">Super Ball</option>
+                    <option value="ultra">Ultra Ball</option>
+                    <option value="beast">Beast Ball</option>
+                  </select>
+                </div>
+                <div class="field"><label for="cTargetBalls">Alvo bolas</label><input type="number" id="cTargetBalls" min="10" step="10" /></div>
+                <div class="field"><label for="cMinBalls">Comprar bolas abaixo de</label><input type="number" id="cMinBalls" min="1" step="10" placeholder="35% do alvo" /></div>
+                <div class="field"><label for="cTargetPotions">Alvo poções</label><input type="number" id="cTargetPotions" min="0" step="10" /></div>
+                <div class="field"><label for="cMinPotions">Comprar poções abaixo de</label><input type="number" id="cMinPotions" min="1" step="10" placeholder="35% do alvo" /></div>
+                <div class="field"><label for="cRestockPotion">Poção para comprar</label>
+                  <select id="cRestockPotion">
+                    <option value="opt">Mais econômica (gold por HP)</option>
+                    <option value="0">Automático (1ª marcada)</option>
+                    <option value="200">Small Potion (50g)</option>
+                    <option value="201">Great Potion (150g)</option>
+                    <option value="202">Ultra Potion (400g)</option>
+                    <option value="203">Hyper Potion (800g)</option>
+                    <option value="204">Ultimate Potion (1.500g)</option>
+                    <option value="70070">Golden Potion</option>
+                  </select>
+                </div>
+                <div class="field"><label for="cReserve">Reserva mínima gold</label><input type="number" id="cReserve" min="0" max="100000000" step="5000" /></div>
+                <div class="field"><label for="cTargetRevives">Alvo revives</label><input type="number" id="cTargetRevives" min="0" step="5" /></div>
+                <div class="field"><label for="cMinRevives">Comprar revives abaixo de</label><input type="number" id="cMinRevives" min="1" step="5" placeholder="35% do alvo" /></div>
+                <div class="cfg-group-title">Acompanhamento da /hunt</div>
+                <div class="field"><label for="cGuideMode">Acompanhamento /hunt</label>
+                  <select id="cGuideMode">
+                    <option value="off">Desligado</option>
+                    <option value="notify">Avisar</option>
+                    <option value="auto">Trocar automaticamente</option>
+                  </select>
+                </div>
+                <div class="field"><label for="cGuideMetric">Prioridade /hunt</label>
+                  <select id="cGuideMetric">
+                    <option value="xp">XP/h</option>
+                    <option value="ouro">Ouro/h</option>
+                    <option value="shiny">Shiny/h</option>
+                    <option value="otimizado">Otimizado (XP + captura)</option>
+                  </select>
+                </div>
+                <div class="field hidden"><label for="cFarmObjective">Objetivo de coleção</label>
+                  <select id="cFarmObjective">
+                    <option value="off">Desligado (farm normal)</option>
+                    <option value="pokedex">Completar Pokédex</option>
+                    <option value="topcatch">Modo Top Catch (semanal)</option>
+                    <option value="bestiary">Bestiário (degraus 25k/50k/100k)</option>
+                    <option value="team-pvp">Montar Time PvP (até 5 slots)</option>
+                  </select>
+                </div>
+                <div class="field hidden"><label for="cFarmObjectiveFocus">Trajeto da coleção (/hunt)</label>
+                  <select id="cFarmObjectiveFocus">
+                    <option value="xp">XP/h (/hunt)</option>
+                    <option value="ouro">Ouro/h (/hunt)</option>
+                    <option value="shiny">Shiny/h (/hunt)</option>
+                    <option value="otimizado">Otimizado: XP + captura (/hunt)</option>
+                    <option value="fast">Mais rápido (menor nível da hunt)</option>
+                  </select>
+                </div>
+                <div class="cfg-group-title">Lives</div>
+                <div class="field"><label for="cLiveTargetHours">Meta por buff (lives)</label>
+                  <select id="cLiveTargetHours">
+                    <option value="0.5">30 min (só manter ligado)</option>
+                    <option value="3">3 horas por buff</option>
+                    <option value="6">6 horas por buff</option>
+                    <option value="12">12 horas por buff</option>
+                    <option value="24">24 horas (1 dia por buff)</option>
+                    <option value="48">48 horas (2 dias por buff)</option>
+                    <option value="72">72 horas (3 dias por buff)</option>
+                    <option value="168">168 horas (7 dias por buff)</option>
+                  </select>
+                </div>
+                <div class="field"><label for="cLiveTier">Pacote das lives</label>
+                  <select id="cLiveTier">
+                    <option value="smart">Inteligente (preenche a meta)</option>
+                    <option value="cheapest">Mais barato (1h)</option>
+                    <option value="largest">Maior que couber (até 10h)</option>
+                    <option value="1h">Priorizar 1h</option>
+                    <option value="3h">Priorizar 3h</option>
+                    <option value="5h">Priorizar 5h</option>
+                    <option value="10h">Priorizar 10h</option>
+                  </select>
+                </div>
+                <div class="field"><label for="cLiveMaxTw">Lives Twitch</label><input type="number" id="cLiveMaxTw" min="1" max="12" /></div>
+                <div class="field"><label for="cLiveMaxKk">Lives Kick</label><input type="number" id="cLiveMaxKk" min="1" max="12" /></div>
+                <div class="field"><label for="cLiveCustomTw">Canais extras Twitch</label><input type="text" id="cLiveCustomTw" placeholder="ex: canal1, canal2" /></div>
+                <div class="field"><label for="cLiveCustomKk">Canais extras Kick</label><input type="text" id="cLiveCustomKk" placeholder="ex: canal1, canal2" /></div>
+              </div>
+
+              <div class="chip-section" id="cfgChips">
+                <div class="chip-group">
+                  <div class="chip-group-head">
+                    <span>Poções usadas no Auto-Heal</span>
+                    <span class="hint-text" id="activePotionsHint"></span>
+                  </div>
+                  <div class="chip-row">
+                    <label class="pill-chk"><input type="checkbox" data-potion="200" /> Small</label>
+                    <label class="pill-chk"><input type="checkbox" data-potion="201" /> Great</label>
+                    <label class="pill-chk"><input type="checkbox" data-potion="202" /> Ultra</label>
+                    <label class="pill-chk"><input type="checkbox" data-potion="203" /> Hyper</label>
+                    <label class="pill-chk"><input type="checkbox" data-potion="204" /> Ultimate</label>
+                    <label class="pill-chk"><input type="checkbox" data-potion="70070" /> Golden</label>
+                  </div>
+                </div>
+
+                <div class="chip-group">
+                  <div class="chip-group-head">
+                    <span>Buffs padrão na Twitch</span>
+                    <span class="hint-text">estacam juntos</span>
+                  </div>
+                  <div class="chip-row">
+                    <label class="pill-chk tw"><input type="checkbox" data-tw-reward="xp" /> XP (+15%)</label>
+                    <label class="pill-chk tw"><input type="checkbox" data-tw-reward="captura" /> Captura (+15%)</label>
+                    <label class="pill-chk tw"><input type="checkbox" data-tw-reward="shiny" /> Shiny (+15%)</label>
+                  </div>
+                </div>
+
+                <div class="chip-group">
+                  <div class="chip-group-head">
+                    <span>Buffs padrão na Kick</span>
+                    <span class="hint-text">estacam com Twitch</span>
+                  </div>
+                  <div class="chip-row">
+                    <label class="pill-chk kk"><input type="checkbox" data-kk-reward="xp" /> XP (+15%)</label>
+                    <label class="pill-chk kk"><input type="checkbox" data-kk-reward="captura" /> Captura (+15%)</label>
+                    <label class="pill-chk kk"><input type="checkbox" data-kk-reward="shiny" /> Shiny (+15%)</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="save-bar autosave">
+                <span class="hint-text save-state" id="cfgHint" role="status" aria-live="polite"></span>
+                <button type="button" class="btn primary hidden" id="btnSaveCfg" disabled>Salvar alterações</button>
+              </div>
+            </div>
+
+            <div class="card" id="preyCollectCard" data-card="prey">
+              <h3>Prey por Região &amp; Auto-Coleção</h3>
+              <div class="util-subblock">
+                <div class="util-subhead">
+                  <b>Prey por Região</b>
+                  <div class="prey-cartela-seg" id="preyCartelaSeg" role="group" aria-label="Cartela do Prey">
+                    <button type="button" class="btn sm active" data-prey-cartela="1">Cartela 1</button>
+                    <button type="button" class="btn sm" data-prey-cartela="2">Cartela 2</button>
+                  </div>
+                </div>
+                <div class="prey-regions-grid" id="preyRegionsGrid"></div>
+                <div class="util-act-row">
+                  <span class="hint-text" id="preyRegionCount">0/9 selecionadas (mín. 2)</span>
+                  <button type="button" class="btn sm primary" id="btnApplyPreyRegions">Aplicar Prey</button>
+                </div>
+              </div>
+
+              <div class="util-subblock">
+                <div class="util-subhead">
+                  <b>Editor de Auto-Coleção &amp; Auto-Venda Depot</b>
+                </div>
+                <p class="hint-text">A Auto-Coleção guarda Pokémon que atendem a pelo menos um critério. A regra pode mover Pokémon que já estão no Depot.</p>
+                <div class="autocol-checks">
+                  <label class="pill-chk"><input type="checkbox" id="acLendario" checked /> Lendário</label>
+                  <label class="pill-chk"><input type="checkbox" id="acShiny" checked /> Shiny</label>
+                  <label class="pill-chk"><input type="checkbox" id="acPotencial" /> Usar nota potencial</label>
+                  <label class="pill-chk"><input type="checkbox" id="acAutoVendaDepot" /> Auto-Venda Depot</label>
+                </div>
+                <div class="form-grid" style="margin-top:8px;">
+                  <div class="field"><label for="acPotencia">Potência mín.</label>
+                    <select id="acPotencia">
+                      <option value="0">Desligado</option>
+                      <option value="2">P2 (+5%)</option>
+                      <option value="3">P3 (+10%)</option>
+                      <option value="4">P4 (+25%)</option>
+                      <option value="5">P5 (+100%)</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="acQualidade">Qualidade mín.</label>
+                    <select id="acQualidade">
+                      <option value="0">Desligado</option>
+                      <option value="1.1">1.1</option>
+                      <option value="1.2">1.2</option>
+                      <option value="1.3">1.3</option>
+                      <option value="1.4">1.4</option>
+                      <option value="1.5">1.5</option>
+                      <option value="1.6">1.6</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="acNotaMin">Nota mín. (0 desliga)</label><input type="number" id="acNotaMin" min="0" max="10" step="0.1" value="0" /></div>
+                </div>
+                <details>
+                  <summary>IV mínimo por atributo</summary>
+                  <div class="form-grid">
+                    <label>HP <input type="number" data-ac-iv="hp" min="0" max="32" value="0" /></label>
+                    <label>Ataque <input type="number" data-ac-iv="atk" min="0" max="32" value="0" /></label>
+                    <label>Defesa <input type="number" data-ac-iv="def" min="0" max="32" value="0" /></label>
+                    <label>At. Especial <input type="number" data-ac-iv="spAtk" min="0" max="32" value="0" /></label>
+                    <label>Def. Especial <input type="number" data-ac-iv="spDef" min="0" max="32" value="0" /></label>
+                    <label>Velocidade <input type="number" data-ac-iv="speed" min="0" max="32" value="0" /></label>
+                  </div>
+                </details>
+                <p class="hint-text" id="autoColecaoResult" role="status"></p>
+                <div class="util-act-row">
+                  <button type="button" class="btn sm" id="btnPreviewAutoCol">Prévia da coleção</button>
+                  <button type="button" class="btn sm primary" id="btnApplyAutoCol">Aplicar</button>
+                  <button type="button" class="btn sm" id="btnApplyAutoColAll">Aplicar nas 4 contas</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" id="utilitiesCard" data-card="utilities">
+              <h3>Sacrifício, Refino &amp; Utilidades</h3>
+              <details class="util-acc" open>
+                <summary>Sacrifício &amp; Oferenda (5/5)</summary>
+                <div class="util-acc-body">
+                  <div class="util-btn-row">
+                    <button type="button" class="btn sm primary" id="btnSacrificeRun">Sacrificar elegíveis</button>
+                    <div class="util-inline-grp">
+                      <input type="number" id="boneQty" min="1" max="99" value="1" aria-label="Quantidade de Ossos" />
+                      <button type="button" class="btn sm" id="btnSacrificeBone">Usar Osso (+20% XP)</button>
+                    </div>
+                  </div>
+                  <div class="util-btn-row" style="margin-top:6px;">
+                    <label class="pill-chk"><input type="checkbox" id="chkOferendaMono" /> Só monotipo</label>
+                    <button type="button" class="btn sm teal" id="btnOferendaRun">Girar Oferenda (5/5)</button>
+                  </div>
+                </div>
+              </details>
+
+              <details class="util-acc">
+                <summary>Bicicletas &amp; Casas</summary>
+                <div class="util-acc-body">
+                  <div class="hint-text" id="bikeHouseSummary">Conecte a conta para ver bicicletas e casas.</div>
+                  <div class="util-btn-row" style="margin-top:6px;">
+                    <button type="button" class="btn sm primary" id="btnBikeEquipBest">Equipar melhor</button>
+                    <button type="button" class="btn sm" id="btnBikeCraft">Craftar 5-&gt;1</button>
+                    <button type="button" class="btn sm" id="btnBikeFabricar">Fabricar Bike</button>
+                    <button type="button" class="btn sm teal" id="btnHouseFill">Preencher Casas</button>
+                    <button type="button" class="btn sm" id="btnHouseCraft">Craftar Casa</button>
+                  </div>
+                </div>
+              </details>
+
+              <details class="util-acc">
+                <summary>Refino Cúbico (500 * n^3) &amp; Nível</summary>
+                <div class="util-acc-body">
+                  <div class="refine-summary" id="refinePreview">Conecte a conta para calcular o próximo refino ótimo.</div>
+                  <div class="form-grid" style="margin-top:6px;">
+                    <div class="field"><label for="refinePokeSel">Pokémon</label><input type="text" id="refinePokeSel" list="refinePokeOptions" autocomplete="off" spellcheck="false" placeholder="Buscar Pokémon" /><datalist id="refinePokeOptions"></datalist></div>
+                    <div class="field"><label for="refineStatSel">Stat</label>
+                      <select id="refineStatSel">
+                        <option value="hp">HP</option>
+                        <option value="atk">Ataque</option>
+                        <option value="def">Defesa</option>
+                        <option value="spAtk">Sp. Atk</option>
+                        <option value="spDef">Sp. Def</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="util-act-row">
+                    <button type="button" class="btn sm primary" id="btnRefineNow">Refinar</button>
+                    <button type="button" class="btn sm teal" id="btnPokemonMega">Ativar Mega</button>
+                    <div class="util-inline-grp">
+                      <input type="number" id="reduceLvlInput" min="1" max="10000" placeholder="Nv alvo" aria-label="Nível alvo para reduzir" />
+                      <button type="button" class="btn sm" id="btnReduceLevel">Reduzir nível</button>
+                    </div>
+                  </div>
+                  <div class="util-act-row" style="margin-top:6px;">
+                    <div class="util-inline-grp">
+                      <input type="number" id="tmItemIdInput" min="1" placeholder="ID do TM" aria-label="ID do item TM" />
+                      <button type="button" class="btn sm" id="btnApplyTm">Aplicar TM</button>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="util-acc" id="emergencyCleanupAcc">
+                <summary>Limpeza Rápida de Emergência</summary>
+                <div class="util-acc-body">
+                  <div class="util-btn-row">
+                    <button type="button" class="btn sm teal" id="btnOferendaAll">Oferenda Tudo</button>
+                    <button type="button" class="btn sm" id="btnOferendaProtected">Oferenda Protegidos</button>
+                    <button type="button" class="btn sm" id="btnEscapeRope">Escape Rope</button>
+                  </div>
+                </div>
+              </details>
+
+              <details class="util-acc">
+                <summary>Caixas, Shiny Stone, Mega &amp; CSV</summary>
+                <div class="util-acc-body">
+                  <div class="util-grid-2">
+                    <div class="util-inline-grp">
+                      <select id="csvExportType" aria-label="Tipo de relatório CSV">
+                        <option value="drops">CSV: Drops</option>
+                        <option value="session">CSV: Sessão</option>
+                        <option value="shinies">CSV: Shinies</option>
+                        <option value="market">CSV: Mercado</option>
+                        <option value="pokemon">CSV: Pokémon (Servidor)</option>
+                      </select>
+                      <button type="button" class="btn sm" id="btnCsvExport">Exportar CSV</button>
+                    </div>
+                    <div class="util-inline-grp">
+                      <input type="number" id="openBoxId" min="1" placeholder="ID da caixa" aria-label="ID da caixa" />
+                      <button type="button" class="btn sm" id="btnOpenBox">Abrir caixa</button>
+                    </div>
+                    <div class="util-inline-grp">
+                      <select id="craftStoneType" aria-label="Tipo da Shiny Stone">
+                        <option value="fire">Fire</option>
+                        <option value="water">Water</option>
+                        <option value="grass">Grass</option>
+                        <option value="electric">Electric</option>
+                        <option value="psychic">Psychic</option>
+                        <option value="dark">Dark</option>
+                        <option value="dragon">Dragon</option>
+                        <option value="steel">Steel</option>
+                        <option value="fairy">Fairy</option>
+                        <option value="fighting">Fighting</option>
+                        <option value="ghost">Ghost</option>
+                        <option value="rock">Rock</option>
+                        <option value="ground">Ground</option>
+                        <option value="ice">Ice</option>
+                        <option value="bug">Bug</option>
+                        <option value="poison">Poison</option>
+                        <option value="flying">Flying</option>
+                        <option value="normal">Normal</option>
+                      </select>
+                      <button type="button" class="btn sm" id="btnCraftShinyStone">Fabricar Stone</button>
+                    </div>
+                    <div class="util-inline-grp">
+                      <input type="number" id="megaDexInput" min="1" max="1025" placeholder="Dex Mega" aria-label="Número da Pokédex para Mega" />
+                      <label class="pill-chk"><input type="checkbox" id="megaShinyChk" /> Shiny</label>
+                      <label class="pill-chk"><input type="checkbox" id="megaSegundaChk" /> 2ª</label>
+                      <button type="button" class="btn sm" id="btnCraftMega">Craft Mega</button>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div class="card" id="trainerCard" data-card="trainer">
+              <div class="card-head-row">
+                <h3>Treinador (Exp. Share e Casas)</h3>
+                <span class="scope-badge" id="trainerBadge">0 Exp. Share · 0 Casa</span>
+              </div>
+              <p class="hint-text" id="trainerNext"></p>
+              <div class="toggle-list">
+                <label class="toggle-item with-sub"><input type="checkbox" id="cTrainerEnabled" /><span class="toggle-copy"><span>Ativar treinador automático</span><span class="toggle-sub">Equipa Exp. Share (5%) e preenche os postos das Casas seguindo a fila e metas de nível abaixo.</span></span></label>
+                <div class="trainer-flags-row">
+                  <label class="pill-chk"><input type="checkbox" id="cTrainerUseExpShare" checked /> Usar Exp. Share</label>
+                  <label class="pill-chk"><input type="checkbox" id="cTrainerUseHouses" checked /> Usar Casas</label>
+                </div>
+              </div>
+              <div class="form-grid" style="margin-top:8px;">
+                <div class="field"><label for="cTrainerMode">Estratégia da fila</label>
+                  <select id="cTrainerMode">
+                    <option value="step">Escadinha (sobe em degraus iguais)</option>
+                    <option value="sequential">Sequencial (1 até o alvo, depois próximo)</option>
+                  </select>
+                </div>
+                <div class="field"><label for="cTrainerStep">Degrau (níveis por rodada)</label><input type="number" id="cTrainerStep" min="5" max="1000" step="5" value="50" /></div>
+              </div>
+              <div class="trainer-add-row">
+                <input type="text" id="trainerPokeSelect" list="trainerPokeOptions" autocomplete="off" spellcheck="false" placeholder="Buscar Pokémon" aria-label="Buscar Pokémon para treinar" />
+                <datalist id="trainerPokeOptions"></datalist>
+                <input type="number" id="trainerTargetLvl" min="2" max="10000" step="10" value="200" title="Nível alvo" aria-label="Nível alvo" />
+                <button type="button" class="btn sm primary" id="btnTrainerAdd">Adicionar</button>
+              </div>
+              <ul class="trainer-queue" id="trainerQueueList"></ul>
+            </div>
+
+            <div class="card" data-card="auction">
+              <h3>Leilão dos Banidos</h3>
+              <form id="auctionSearchForm" class="auction-controls">
+                <input id="auctionSearch" placeholder="Buscar Pokémon" aria-label="Buscar Pokémon no leilão" maxlength="40" />
+                <button type="submit" class="btn sm">Buscar lotes</button>
+                <button type="button" class="btn sm" id="auctionMine">Meus lances</button>
+              </form>
+              <form id="auctionBidForm" class="auction-controls">
+                <select id="auctionLot" aria-label="Lote do leilão" required></select>
+                <input id="auctionCap" type="number" min="2" step="1" required placeholder="Teto em Gemas" aria-label="Lance total máximo em Gemas" />
+                <button type="submit" class="btn sm primary" id="auctionArm" disabled>Ativar lances</button>
+                <button type="button" class="btn sm danger" id="auctionStop" disabled>Desligar</button>
+              </form>
+              <div class="hint-text" id="auctionLotDetails"></div>
+              <div class="hint-text" id="auctionStatus" role="status"></div>
+            </div>
+
+            <div class="card" id="sniperCard" data-card="sniper">
+              <div class="card-head-row">
+                <h3>Sniper do Mercado (Gold e Gemas)</h3>
+                <span class="scope-badge" id="sniperSaldoBadge">Gold 0 · Gemas 0</span>
+              </div>
+              <div class="toggle-list">
+                <div class="sniper-top-row">
+                  <label class="toggle-item"><input type="checkbox" id="cSniperEnabled" /> Ativar Sniper do Mercado</label>
+                  <div class="sniper-top-actions">
+                    <button type="button" class="btn sm" id="btnCopySniperCfg" aria-haspopup="dialog" data-icon="copy">Copiar para outras contas</button>
+                    <button type="button" class="btn sm" id="btnSniperScanNow" data-icon="refresh">Buscar agora</button>
+                  </div>
+                </div>
+                <label class="toggle-item"><input type="checkbox" id="cSniperHideLotteryPopup" checked /> Ocultar janela de "Sorteio da Liberação" na tela do jogo</label>
+              </div>
+              <div class="form-grid" style="margin-top:8px;">
+                <div class="field"><label for="cSniperInterval">Varredura (seg)</label><input type="number" id="cSniperInterval" min="10" max="300" step="5" value="30" /></div>
+                <div class="field"><label for="cSniperMinGold">Reserva Gold</label><input type="number" id="cSniperMinGold" min="0" step="10000" value="0" /></div>
+                <div class="field"><label for="cSniperMinOrbs">Reserva Gemas</label><input type="number" id="cSniperMinOrbs" min="0" step="10" value="0" /></div>
+              </div>
+              <div class="hint-text hidden" id="sniperEditHint" role="status">Editando regra do Sniper</div>
+              <div class="sniper-add-row">
+                <select id="sniperTargetKind" aria-label="Tipo de alvo">
+                  <option value="item">Item</option>
+                  <option value="pokemon">Pokémon</option>
+                </select>
+                <input type="text" id="sniperItemInput" list="sniperItemsList" autocomplete="off" placeholder="Buscar item por nome ou #ID" spellcheck="false" aria-label="Nome do item no mercado" />
+                <datalist id="sniperItemsList"></datalist>
+                <input type="text" id="sniperPokeInput" class="hidden" list="sniperSpeciesList" autocomplete="off" placeholder="Buscar Pokémon (vazio = qualquer)" spellcheck="false" aria-label="Espécie do Pokémon (opcional)" />
+                <datalist id="sniperSpeciesList"></datalist>
+                <input type="number" id="sniperMinNota" class="hidden sniper-lvl-input" min="0" max="10" step="0.1" placeholder="Nota mín." aria-label="Nota mínima, por exemplo 3,5" />
+                <input type="number" id="sniperMinPower" class="hidden sniper-lvl-input" min="1" max="5" step="1" placeholder="P mín." aria-label="Potência mínima" />
+                <input type="number" id="sniperMinIv" class="hidden sniper-lvl-input" min="0" max="192" step="1" placeholder="IV mín." aria-label="Soma mínima dos IVs" />
+                <input type="number" id="sniperMinLevel" class="hidden sniper-lvl-input" min="1" max="10000" step="1" placeholder="Treino mín." aria-label="Nível mínimo de treino" />
+                <input type="number" id="sniperMaxLevel" class="hidden sniper-lvl-input" min="0" max="10000" step="1" placeholder="Treino máx." aria-label="Nível máximo de treino" />
+                <label class="pill-chk hidden" id="sniperOnlyShinyWrap"><input type="checkbox" id="sniperOnlyShiny" /> Só Shiny</label>
+                <select id="sniperCurrency" aria-label="Moeda">
+                  <option value="gold">Gold</option>
+                  <option value="orb">Gemas</option>
+                </select>
+                <input type="number" id="sniperMaxPrice" min="1" step="100" placeholder="Preço máx." aria-label="Preço máximo por unidade" />
+                <input type="number" id="sniperMaxQty" min="0" step="1" placeholder="Qtd (0=ilimit.)" title="Quantidade máxima a comprar (0 = sem limite)" aria-label="Quantidade máxima" />
+                <label class="pill-chk"><input type="checkbox" id="sniperAutoBuy" /> Auto-comprar</label>
+                <button type="button" class="btn sm primary" id="btnSniperAdd">Adicionar</button>
+                <button type="button" class="btn sm hidden" id="btnSniperCancelEdit">Cancelar edição</button>
+              </div>
+              <ul class="sniper-rules" id="sniperRulesList"></ul>
+              <ul class="sniper-hits" id="sniperHitsList"></ul>
+              <details class="util-acc" id="ownListingsAcc" style="margin-top:8px;">
+                <summary>Meus Anúncios &amp; Wiki Economia <span class="own-listings-badge" id="ownListingsCount"></span></summary>
+                <div class="util-acc-body">
+                  <div class="util-btn-row">
+                    <button type="button" class="btn sm danger" id="btnMarketCancelUndercuts" disabled>Cancelar Undercuts</button>
+                    <button type="button" class="btn sm" id="btnMarketQuoteBatch">Cotar Lote</button>
+                    <button type="button" class="btn sm teal" id="btnWikiEconomy">Wiki Economia</button>
+                  </div>
+                  <div class="wiki-economy-box hidden" id="wikiEconomyBox"></div>
+                  <div class="own-listings-list" id="ownListingsList"><span class="hint-text">Conecte a conta para ver seus anúncios no mercado.</span></div>
+                </div>
+              </details>
+            </div>
+
+            <div class="card" id="advisorCard" data-card="advisor">
+              <div class="card-head-row">
+                <h3>Consultor de Economia</h3>
+                <span class="scope-badge" id="advisorBaseBadge">Base local vazia</span>
+              </div>
+              <div class="sniper-top-row">
+                <label class="toggle-item"><input type="checkbox" id="cAdvisorEnabled" /> Ativar consultor</label>
+                <span class="hint-text" id="advisorSacHint"></span>
+              </div>
+              <p class="hint-text adv-intro">Junta as vendas do histórico global do mercado numa base no seu PC (compartilhada entre as contas) e compara com depot, sacrifício e evolução. É só sugestão: nada é vendido sozinho.</p>
+              <div class="adv-section-head"><b>Pokémon</b><div class="chip-row" id="advisorPokeFilter" role="group" aria-label="Filtrar sugestões de Pokémon"></div></div>
+              <ul class="adv-list" id="advisorPokeList"></ul>
+              <button type="button" class="btn sm hidden" id="btnAdvisorMore">Mostrar mais</button>
+              <div class="adv-section-head"><b>Itens da mochila</b><span class="hint-text">média de 7 dias do mercado</span></div>
+              <ul class="adv-list" id="advisorItemList"></ul>
+
+              <div class="adv-section-head"><b>Destino dos drops</b><span class="hint-text" id="dropStatus"></span></div>
+              <div class="sniper-top-row">
+                <label class="toggle-item"><input type="checkbox" id="cDropRoute" /> Decidir o destino dos Pokémon que dropam</label>
+                <select id="cDropMode" aria-label="Como agir">
+                  <option value="sugerir">Só mostrar</option>
+                  <option value="auto">Fazer sozinho</option>
+                </select>
+              </div>
+              <p class="hint-text adv-warn hidden" id="dropWarn">A venda automática do depot do jogo está ligada: ela vende na captura, antes do Hub decidir. Só passa por aqui o que a autocoleção do jogo segurar.</p>
+              <p class="hint-text adv-intro">Olha só os Pokémon que caírem depois de ligar. Considera a evolução final sem mega e até o nível 2.500. Nunca mexe em equipe, coleção, casa, Exp. Share, fila do Treinador ou inicial.</p>
+              <div class="form-grid adv-drop-grid">
+                <div class="field"><label for="cDropKeepNota">Guardar se a nota final for ≥</label><input type="number" id="cDropKeepNota" min="0" max="10" step="0.1" /></div>
+                <div class="field"><label for="cDropKeepMult">Guardar se a final vender ×</label><input type="number" id="cDropKeepMult" min="0" max="50" step="0.5" title="Quantas vezes o valor de hoje a forma final precisa vender (já tirando as pedras). 0 desliga." /></div>
+                <div class="field"><label for="cDropRest">O resto</label><select id="cDropRest"><option value="deixar">Deixar no depot</option><option value="vender">Vender no depot</option></select></div>
+              </div>
+              <label class="toggle-item adv-sub-toggle"><input type="checkbox" id="cDropSellMarket" /> Anunciar no mercado quando compensa</label>
+              <div class="form-grid adv-drop-grid">
+                <div class="field"><label for="cDropPricePct">Preço (% da média)</label><input type="number" id="cDropPricePct" min="50" max="200" step="1" /></div>
+                <div class="field"><label for="cDropListDays">Dias de anúncio</label><input type="number" id="cDropListDays" min="1" max="30" step="1" /></div>
+                <div class="field"><label for="cDropMinProfit">Lucro mín. sobre o depot (%)</label><input type="number" id="cDropMinProfit" min="0" max="1000" step="5" /></div>
+                <div class="field"><label for="cDropConfidence">Confiança mínima</label><select id="cDropConfidence"><option value="baixa">Baixa</option><option value="media">Média</option><option value="alta">Alta</option></select></div>
+                <div class="field"><label for="cDropMaxHour">Anúncios por hora</label><input type="number" id="cDropMaxHour" min="0" max="60" step="1" /></div>
+              </div>
+              <p class="hint-text" id="dropFeeHint"></p>
+              <ul class="adv-list" id="dropRecentList"></ul>
+            </div>
+
+            <div class="card sound-card" id="soundCard" data-card="alerts">
+              <div class="card-head-row">
+                <h3>Alertas</h3>
+                <span class="scope-badge all" data-icon="sliders">Vale para as 4 contas</span>
+              </div>
+              <div class="sound-top">
+                <label class="toggle-item"><input type="checkbox" id="sndEnabled" /> Tocar sons de alerta</label>
+                <label class="sound-volume" for="sndVolume" title="Volume geral (escala todos os alertas)">
+                  <span>Volume geral</span>
+                  <input type="range" id="sndVolume" min="0" max="100" step="5" />
+                  <span id="sndVolumeVal">80%</span>
+                </label>
+              </div>
+              <div class="sound-event" data-sound-event="shinyMiss">
+                <div class="sound-event-head">
+                  <span class="alert-ev-name" data-icon="sparkles">Shiny visto e não capturado</span>
+                  <span class="alert-channels">
+                    <label class="ch-chk" title="Tocar som"><input type="checkbox" data-snd-toggle="shinyMiss" /> Som</label>
+                    <label class="ch-chk" title="Aviso dentro do Hub"><input type="checkbox" data-alert-ch="toast" data-alert-ev="shinyMiss" /> Hub</label>
+                    <label class="ch-chk" title="Aviso do Windows quando o Hub não está em foco"><input type="checkbox" data-alert-ch="os" data-alert-ev="shinyMiss" /> Windows</label>
+                  </span>
+                </div>
+                <div class="sound-event-sub">Uma bola revelou um shiny, mas não fechou a captura e ele saiu do campo com o corpo.</div>
+                <div class="sound-event-vol" data-snd-vol-row="shinyMiss">
+                  <span class="sound-event-vol-lbl">Volume</span>
+                  <input type="range" min="0" max="100" step="5" value="100" data-snd-vol="shinyMiss" aria-label="Volume do alerta: Shiny visto e não capturado" />
+                  <span class="sound-event-vol-val" data-snd-vol-val="shinyMiss">100%</span>
+                  <button type="button" class="btn sm" data-snd-act="test" data-snd-event="shinyMiss" data-icon="volume" title="Testar com este volume">Testar</button>
+                </div>
+                <details class="sound-more">
+                  <summary><span class="sound-current" data-snd-current="shinyMiss">Som padrão</span> · trocar som</summary>
+                  <div class="sound-link-row">
+                    <input type="text" data-snd-url="shinyMiss" placeholder="Cole um link do myinstants.com ou de um arquivo .mp3" spellcheck="false" aria-label="Link do som: Shiny visto e não capturado" />
+                    <button type="button" class="btn sm primary" data-snd-act="save" data-snd-event="shinyMiss">Usar link</button>
+                    <button type="button" class="btn sm" data-snd-act="test" data-snd-event="shinyMiss" data-icon="volume">Testar</button>
+                    <button type="button" class="btn sm" data-snd-act="reset" data-snd-event="shinyMiss" title="Voltar para o som padrão">Padrão</button>
+                  </div>
+                  <div class="sound-status hint-text" data-snd-status="shinyMiss"></div>
+                </details>
+              </div>
+              <div class="sound-event" data-sound-event="shinyCaught">
+                <div class="sound-event-head">
+                  <span class="alert-ev-name" data-icon="star">Shiny capturado</span>
+                  <span class="alert-channels">
+                    <label class="ch-chk" title="Tocar som"><input type="checkbox" data-snd-toggle="shinyCaught" /> Som</label>
+                    <label class="ch-chk" title="Aviso dentro do Hub"><input type="checkbox" data-alert-ch="toast" data-alert-ev="shinyCaught" /> Hub</label>
+                    <label class="ch-chk" title="Aviso do Windows quando o Hub não está em foco"><input type="checkbox" data-alert-ch="os" data-alert-ev="shinyCaught" /> Windows</label>
+                  </span>
+                </div>
+                <div class="sound-event-sub">Uma das contas capturou um shiny.</div>
+                <div class="sound-event-vol" data-snd-vol-row="shinyCaught">
+                  <span class="sound-event-vol-lbl">Volume</span>
+                  <input type="range" min="0" max="100" step="5" value="100" data-snd-vol="shinyCaught" aria-label="Volume do alerta: Shiny capturado" />
+                  <span class="sound-event-vol-val" data-snd-vol-val="shinyCaught">100%</span>
+                  <button type="button" class="btn sm" data-snd-act="test" data-snd-event="shinyCaught" data-icon="volume" title="Testar com este volume">Testar</button>
+                </div>
+                <details class="sound-more">
+                  <summary><span class="sound-current" data-snd-current="shinyCaught">Som padrão</span> · trocar som</summary>
+                  <div class="sound-link-row">
+                    <input type="text" data-snd-url="shinyCaught" placeholder="Cole um link do myinstants.com ou de um arquivo .mp3" spellcheck="false" aria-label="Link do som: Shiny capturado" />
+                    <button type="button" class="btn sm primary" data-snd-act="save" data-snd-event="shinyCaught">Usar link</button>
+                    <button type="button" class="btn sm" data-snd-act="test" data-snd-event="shinyCaught" data-icon="volume">Testar</button>
+                    <button type="button" class="btn sm" data-snd-act="reset" data-snd-event="shinyCaught" title="Voltar para o som padrão">Padrão</button>
+                  </div>
+                  <div class="sound-status hint-text" data-snd-status="shinyCaught"></div>
+                </details>
+              </div>
+              <div class="sound-event" data-sound-event="capture">
+                <div class="sound-event-head">
+                  <span class="alert-ev-name" data-icon="pokeball">Captura</span>
+                  <span class="alert-channels">
+                    <label class="ch-chk" title="Tocar som"><input type="checkbox" data-snd-toggle="capture" /> Som</label>
+                    <label class="ch-chk" title="Aviso dentro do Hub"><input type="checkbox" data-alert-ch="toast" data-alert-ev="capture" /> Hub</label>
+                    <label class="ch-chk" title="Aviso do Windows quando o Hub não está em foco"><input type="checkbox" data-alert-ch="os" data-alert-ev="capture" /> Windows</label>
+                  </span>
+                </div>
+                <div class="sound-event-sub">Um "plim" baixinho a cada captura comum (no máximo um a cada 0,7 s). Shiny tem som próprio.</div>
+                <div class="sound-event-vol" data-snd-vol-row="capture">
+                  <span class="sound-event-vol-lbl">Volume</span>
+                  <input type="range" min="0" max="100" step="5" value="35" data-snd-vol="capture" aria-label="Volume do alerta: Captura" />
+                  <span class="sound-event-vol-val" data-snd-vol-val="capture">35%</span>
+                  <button type="button" class="btn sm" data-snd-act="test" data-snd-event="capture" data-icon="volume" title="Testar com este volume">Testar</button>
+                </div>
+                <details class="sound-more">
+                  <summary><span class="sound-current" data-snd-current="capture">Som padrão</span> · trocar som</summary>
+                  <div class="sound-link-row">
+                    <input type="text" data-snd-url="capture" placeholder="Cole um link do myinstants.com ou de um arquivo .mp3" spellcheck="false" aria-label="Link do som: Captura" />
+                    <button type="button" class="btn sm primary" data-snd-act="save" data-snd-event="capture">Usar link</button>
+                    <button type="button" class="btn sm" data-snd-act="test" data-snd-event="capture" data-icon="volume">Testar</button>
+                    <button type="button" class="btn sm" data-snd-act="reset" data-snd-event="capture" title="Voltar para o som padrão">Padrão</button>
+                  </div>
+                  <div class="sound-status hint-text" data-snd-status="capture"></div>
+                </details>
+              </div>
+              <div class="sound-event" data-sound-event="rareDrop">
+                <div class="sound-event-head">
+                  <span class="alert-ev-name" data-icon="gift">Drop raro</span>
+                  <span class="alert-channels">
+                    <label class="ch-chk" title="Tocar som"><input type="checkbox" data-snd-toggle="rareDrop" /> Som</label>
+                    <label class="ch-chk" title="Aviso dentro do Hub"><input type="checkbox" data-alert-ch="toast" data-alert-ev="rareDrop" /> Hub</label>
+                    <label class="ch-chk" title="Aviso do Windows quando o Hub não está em foco"><input type="checkbox" data-alert-ch="os" data-alert-ev="rareDrop" /> Windows</label>
+                  </span>
+                </div>
+                <div class="sound-event-sub">Item raro caiu (Outland, ovo shiny, boss e parecidos).</div>
+                <div class="sound-event-vol" data-snd-vol-row="rareDrop">
+                  <span class="sound-event-vol-lbl">Volume</span>
+                  <input type="range" min="0" max="100" step="5" value="100" data-snd-vol="rareDrop" aria-label="Volume do alerta: Drop raro" />
+                  <span class="sound-event-vol-val" data-snd-vol-val="rareDrop">100%</span>
+                  <button type="button" class="btn sm" data-snd-act="test" data-snd-event="rareDrop" data-icon="volume" title="Testar com este volume">Testar</button>
+                </div>
+                <details class="sound-more">
+                  <summary><span class="sound-current" data-snd-current="rareDrop">Som padrão</span> · trocar som</summary>
+                  <div class="sound-link-row">
+                    <input type="text" data-snd-url="rareDrop" placeholder="Cole um link do myinstants.com ou de um arquivo .mp3" spellcheck="false" aria-label="Link do som: Drop raro" />
+                    <button type="button" class="btn sm primary" data-snd-act="save" data-snd-event="rareDrop">Usar link</button>
+                    <button type="button" class="btn sm" data-snd-act="test" data-snd-event="rareDrop" data-icon="volume">Testar</button>
+                    <button type="button" class="btn sm" data-snd-act="reset" data-snd-event="rareDrop" title="Voltar para o som padrão">Padrão</button>
+                  </div>
+                  <div class="sound-status hint-text" data-snd-status="rareDrop"></div>
+                </details>
+              </div>
+              <div class="sound-event" data-sound-event="error">
+                <div class="sound-event-head">
+                  <span class="alert-ev-name" data-icon="alert">Erro na conta</span>
+                  <span class="alert-channels">
+                    <label class="ch-chk" title="Tocar som"><input type="checkbox" data-snd-toggle="error" /> Som</label>
+                    <label class="ch-chk" title="Aviso dentro do Hub"><input type="checkbox" data-alert-ch="toast" data-alert-ev="error" /> Hub</label>
+                    <label class="ch-chk" title="Aviso do Windows quando o Hub não está em foco"><input type="checkbox" data-alert-ch="os" data-alert-ev="error" /> Windows</label>
+                  </span>
+                </div>
+                <div class="sound-event-sub">Falha de sessão, desconexão ou erro do bot.</div>
+                <div class="sound-event-vol" data-snd-vol-row="error">
+                  <span class="sound-event-vol-lbl">Volume</span>
+                  <input type="range" min="0" max="100" step="5" value="100" data-snd-vol="error" aria-label="Volume do alerta: Erro na conta" />
+                  <span class="sound-event-vol-val" data-snd-vol-val="error">100%</span>
+                  <button type="button" class="btn sm" data-snd-act="test" data-snd-event="error" data-icon="volume" title="Testar com este volume">Testar</button>
+                </div>
+                <details class="sound-more">
+                  <summary><span class="sound-current" data-snd-current="error">Som padrão</span> · trocar som</summary>
+                  <div class="sound-link-row">
+                    <input type="text" data-snd-url="error" placeholder="Cole um link do myinstants.com ou de um arquivo .mp3" spellcheck="false" aria-label="Link do som: Erro na conta" />
+                    <button type="button" class="btn sm primary" data-snd-act="save" data-snd-event="error">Usar link</button>
+                    <button type="button" class="btn sm" data-snd-act="test" data-snd-event="error" data-icon="volume">Testar</button>
+                    <button type="button" class="btn sm" data-snd-act="reset" data-snd-event="error" title="Voltar para o som padrão">Padrão</button>
+                  </div>
+                  <div class="sound-status hint-text" data-snd-status="error"></div>
+                </details>
+              </div>
+              <div class="sound-event" data-sound-event="chest">
+                <div class="sound-event-head">
+                  <span class="alert-ev-name" data-icon="tv">Caixinha +50 na live</span>
+                  <span class="alert-channels">
+                    <label class="ch-chk" title="Tocar som"><input type="checkbox" data-snd-toggle="chest" /> Som</label>
+                    <label class="ch-chk" title="Aviso dentro do Hub"><input type="checkbox" data-alert-ch="toast" data-alert-ev="chest" /> Hub</label>
+                    <label class="ch-chk" title="Aviso do Windows quando o Hub não está em foco"><input type="checkbox" data-alert-ch="os" data-alert-ev="chest" /> Windows</label>
+                  </span>
+                </div>
+                <div class="sound-event-sub">Caixinha da Twitch liberada para resgatar.</div>
+                <div class="sound-event-vol" data-snd-vol-row="chest">
+                  <span class="sound-event-vol-lbl">Volume</span>
+                  <input type="range" min="0" max="100" step="5" value="100" data-snd-vol="chest" aria-label="Volume do alerta: Caixinha +50 na live" />
+                  <span class="sound-event-vol-val" data-snd-vol-val="chest">100%</span>
+                  <button type="button" class="btn sm" data-snd-act="test" data-snd-event="chest" data-icon="volume" title="Testar com este volume">Testar</button>
+                </div>
+                <details class="sound-more">
+                  <summary><span class="sound-current" data-snd-current="chest">Som padrão</span> · trocar som</summary>
+                  <div class="sound-link-row">
+                    <input type="text" data-snd-url="chest" placeholder="Cole um link do myinstants.com ou de um arquivo .mp3" spellcheck="false" aria-label="Link do som: Caixinha +50 na live" />
+                    <button type="button" class="btn sm primary" data-snd-act="save" data-snd-event="chest">Usar link</button>
+                    <button type="button" class="btn sm" data-snd-act="test" data-snd-event="chest" data-icon="volume">Testar</button>
+                    <button type="button" class="btn sm" data-snd-act="reset" data-snd-event="chest" title="Voltar para o som padrão">Padrão</button>
+                  </div>
+                  <div class="sound-status hint-text" data-snd-status="chest"></div>
+                </details>
+              </div>
+              <div class="sound-event" data-sound-event="vote">
+                <div class="sound-event-head">
+                  <span class="alert-ev-name" data-icon="thumbs">Voto diário liberado</span>
+                  <span class="alert-channels">
+                    <label class="ch-chk" title="Tocar som"><input type="checkbox" data-snd-toggle="vote" /> Som</label>
+                    <label class="ch-chk" title="Aviso dentro do Hub"><input type="checkbox" data-alert-ch="toast" data-alert-ev="vote" /> Hub</label>
+                    <label class="ch-chk" title="Aviso do Windows quando o Hub não está em foco"><input type="checkbox" data-alert-ch="os" data-alert-ev="vote" /> Windows</label>
+                  </span>
+                </div>
+                <div class="sound-event-sub">O Vote & Ganhe do IdleHub.io liberou.</div>
+                <div class="sound-event-vol" data-snd-vol-row="vote">
+                  <span class="sound-event-vol-lbl">Volume</span>
+                  <input type="range" min="0" max="100" step="5" value="100" data-snd-vol="vote" aria-label="Volume do alerta: Voto diário liberado" />
+                  <span class="sound-event-vol-val" data-snd-vol-val="vote">100%</span>
+                  <button type="button" class="btn sm" data-snd-act="test" data-snd-event="vote" data-icon="volume" title="Testar com este volume">Testar</button>
+                </div>
+                <details class="sound-more">
+                  <summary><span class="sound-current" data-snd-current="vote">Som padrão</span> · trocar som</summary>
+                  <div class="sound-link-row">
+                    <input type="text" data-snd-url="vote" placeholder="Cole um link do myinstants.com ou de um arquivo .mp3" spellcheck="false" aria-label="Link do som: Voto diário liberado" />
+                    <button type="button" class="btn sm primary" data-snd-act="save" data-snd-event="vote">Usar link</button>
+                    <button type="button" class="btn sm" data-snd-act="test" data-snd-event="vote" data-icon="volume">Testar</button>
+                    <button type="button" class="btn sm" data-snd-act="reset" data-snd-event="vote" title="Voltar para o som padrão">Padrão</button>
+                  </div>
+                  <div class="sound-status hint-text" data-snd-status="vote"></div>
+                </details>
+              </div>
+              <div class="sound-event" id="notifyKindsBox">
+                <div class="sound-event-head">
+                  <span class="alert-ev-name" data-icon="bell">Outros avisos</span>
+                </div>
+                <div class="sound-event-sub">Desligue os tipos que incomodam. "Hub" é o aviso dentro do app; "Windows" aparece quando o Hub não está em foco.</div>
+                <div class="notify-kind-list">
+                  <div class="notify-kind" data-sound-event="routine">
+                    <div class="notify-kind-txt"><b>Rotina do bot</b><span>Troca de hunt, centro médico, equipe curada, Pokédex, Top Catch e "/hunt recomenda".</span></div>
+                    <span class="alert-channels"><label class="ch-chk" title="Aviso dentro do Hub"><input type="checkbox" data-alert-ch="toast" data-alert-ev="routine" /> Hub</label></span>
+                  </div>
+                  <div class="notify-kind" data-sound-event="accWarn">
+                    <div class="notify-kind-txt"><b>Avisos da conta</b><span>Sessão, combate, desconexão, falhas e limites.</span></div>
+                    <span class="alert-channels"><label class="ch-chk" title="Aviso dentro do Hub"><input type="checkbox" data-alert-ch="toast" data-alert-ev="accWarn" /> Hub</label></span>
+                  </div>
+                  <div class="notify-kind" data-sound-event="liveInfo">
+                    <div class="notify-kind-txt"><b>Lives</b><span>Bônus, cookies, sincronização e erros da Twitch/Kick.</span></div>
+                    <span class="alert-channels"><label class="ch-chk" title="Aviso dentro do Hub"><input type="checkbox" data-alert-ch="toast" data-alert-ev="liveInfo" /> Hub</label></span>
+                  </div>
+                  <div class="notify-kind" data-sound-event="eventClosing">
+                    <div class="notify-kind-txt"><b>Raid e Showdown fechando</b><span>Raid Gigantamax (segunda 16h) e Showdown (quarta 20h), só se a conta não estiver inscrita.</span></div>
+                    <span class="alert-channels"><label class="ch-chk" title="Aviso do Windows quando o Hub não está em foco"><input type="checkbox" data-alert-ch="os" data-alert-ev="eventClosing" /> Windows</label></span>
+                  </div>
+                  <div class="notify-kind" data-sound-event="depotCapDanger">
+                    <div class="notify-kind-txt"><b>Capacidade crítica</b><span>Depósito ou Coleção passando de 95%.</span></div>
+                    <span class="alert-channels"><label class="ch-chk" title="Aviso do Windows quando o Hub não está em foco"><input type="checkbox" data-alert-ch="os" data-alert-ev="depotCapDanger" /> Windows</label></span>
+                  </div>
+                  <div class="notify-kind" data-sound-event="pityShiny">
+                    <div class="notify-kind-txt"><b>Pity Shiny garantido</b><span>Garantia de Lure ativada.</span></div>
+                    <span class="alert-channels"><label class="ch-chk" title="Aviso do Windows quando o Hub não está em foco"><input type="checkbox" data-alert-ch="os" data-alert-ev="pityShiny" /> Windows</label></span>
+                  </div>
+                  <div class="notify-kind" data-sound-event="gymLost">
+                    <div class="notify-kind-txt"><b>Ginásio perdido</b><span>O bônus de ginásio caiu.</span></div>
+                    <span class="alert-channels"><label class="ch-chk" title="Aviso do Windows quando o Hub não está em foco"><input type="checkbox" data-alert-ch="os" data-alert-ev="gymLost" /> Windows</label></span>
+                  </div>
+                </div>
+              </div>
+              <div class="sound-event drop-prefs-box" id="notifyPrefsBox">
+                <div class="sound-event-head">
+                  <span class="alert-ev-name" data-icon="sliders">Personalizar notificações de Drops & Capturas</span>
+                </div>
+                <div class="sound-event-sub">Escolha quais categorias de itens notificam (Stones comuns ficam ocultas por padrão) e destaque capturas inéditas.</div>
+                <div class="drop-filter-bar" id="notifyDropCats" style="margin-top:6px;">
+                  <button type="button" class="filter-pill active" data-notify-drop-cat="outland">Outland</button>
+                  <button type="button" class="filter-pill active" data-notify-drop-cat="unova">Ovo Shiny</button>
+                  <button type="button" class="filter-pill active" data-notify-drop-cat="boss">Boss</button>
+                  <button type="button" class="filter-pill" data-notify-drop-cat="stone" title="Pedras de evolução comuns">Stones</button>
+                  <button type="button" class="filter-pill active" data-notify-drop-cat="other">Outros</button>
+                </div>
+                <div class="toggle-list" style="margin-top:6px;">
+                  <label class="toggle-item"><input type="checkbox" id="cNotifyDropCommon" /> Notificar também drops comuns das categorias marcadas</label>
+                  <label class="toggle-item"><input type="checkbox" id="cNotifyNewSpecies" checked /> Notificar capturas de espécie nova (Pokédex / Top Catch)</label>
+                </div>
+                <div class="field" style="margin-top:6px;">
+                  <label for="cNotifyDropAllow">Sempre notificar estes itens (separados por vírgula)</label>
+                  <input type="text" id="cNotifyDropAllow" placeholder="Ex: Ovo Shiny, Fire Stone, Master Ball" spellcheck="false" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONEXÕES -->
+          <div id="tab-connections" class="tab-panel hidden">
+            <div class="card" id="settingsConnections" data-card="conn">
+              <h3>Contas vinculadas</h3>
+              <div class="field" style="margin-bottom:8px;">
+                <label for="cBrowserProfile">Perfil externo do Chrome, Edge ou Brave (opcional)</label>
+                <select id="cBrowserProfile"></select>
+              </div>
+              <div class="conn-row">
+                <span class="conn-label" id="pokeLoginState">PokeIdle</span>
+                <button type="button" class="btn primary sm" id="btnLoginPokeIdle">Logar PokeIdle</button>
+              </div>
+              <div class="conn-row">
+                <span class="conn-label" id="twitchLoginState">Twitch</span>
+                <button type="button" class="btn purple sm" id="btnLoginTwitch">Conectar Twitch</button>
+              </div>
+              <div class="conn-row">
+                <span class="conn-label" id="kickLoginState">Kick</span>
+                <button type="button" class="btn green sm" id="btnLoginKick">Conectar Kick</button>
+              </div>
+              <div class="conn-tools">
+                <button type="button" class="btn sm" id="btnImportLiveToggle">Colar token Twitch/Kick</button>
+                <button type="button" class="btn sm" id="btnImportSessToggle">Colar sessão</button>
+                <button type="button" class="btn sm" id="btnReloadSess">Recarregar sessão</button>
+                <button type="button" class="btn sm danger" id="btnClearWebview">Limpar cache embutido</button>
+              </div>
+              <p class="hint-text" id="settingsConnectionStatus" role="status"></p>
+
+              <div class="inline-dialog hidden" id="importLiveBox">
+                <div class="hint-text" style="margin-bottom:6px;">F12 -> Application -> Cookies: cole auth-token (twitch.tv) e/ou session_token (kick.com):</div>
+                <div class="form-grid">
+                  <input type="password" id="importTwTok" placeholder="Twitch auth-token" />
+                  <input type="password" id="importKkTok" placeholder="Kick session_token" />
+                </div>
+                <div class="save-bar">
+                  <span class="hint-text" id="importLiveStatus"></span>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn sm" id="btnImportLiveCancel">Cancelar</button>
+                    <button type="button" class="btn sm primary" id="btnImportLiveSubmit">Salvar tokens</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inline-dialog hidden" id="importSessBox">
+                <div class="hint-text" style="margin-bottom:6px;">Cole o JSON de "Copiar Sessão Headless" ou localStorage.getItem('sessao'):</div>
+                <textarea id="importSessInput" rows="3"></textarea>
+                <div class="save-bar">
+                  <span class="hint-text" id="importSessStatus"></span>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn sm" id="btnImportSessCancel">Cancelar</button>
+                    <button type="button" class="btn sm primary" id="btnImportSessSubmit">Importar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div id="tab-lives" class="tab-panel hidden">
+            <div class="card live-overview" data-card="liveStats">
+              <h3>Recompensas da conta</h3>
+              <div class="live-metrics">
+                <div><strong id="liveMinutes">-</strong><span>Minutos assistidos</span></div>
+                <div><strong id="liveChests">-</strong><span>Baús +50</span></div>
+                <div><strong id="liveRedeemed">-</strong><span>Resgates</span></div>
+              </div>
+              <div class="hunt-note" id="livesHead"></div>
+              <div class="bview-row"><div class="bview-seg" role="radiogroup" aria-label="Como mostrar os buffs"><button type="button" data-bview-pick="flat" role="radio">Flat</button><button type="button" data-bview-pick="detalhe" role="radio">Detalhado</button></div></div>
+              <div class="buff-manager" id="buffManager"></div>
+              <div class="pbuffs-host" id="buffFlat"></div>
+            </div>
+            <div class="card" data-card="channels">
+              <h3>Canais e chat</h3>
+              <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn sm" id="btnOpenLives">Abrir Lives Oficiais</button>
+                <span class="hint-text">Escolha um buff diferente por live abaixo (salva na hora):</span>
+              </div>
+              <div class="live-chan-list" id="liveChannelList"></div>
+              <label class="toggle-item"><input type="checkbox" id="chatReminder"> Lembrar de visitar o chat a cada 20 min</label>
+              <div id="chatReminderNote" role="status" class="hint-text"></div>
+            </div>
+          </div>
+
+          <!-- ATIVIDADE -->
+          <div id="tab-activity" class="tab-panel hidden">
+            <div class="card" data-card="activityLog">
+              <div class="activity-head">
+                <h3>Registro de eventos</h3>
+                <button type="button" class="link-btn" data-open-settings="notifications" aria-haspopup="dialog">Configurar notificações</button>
+              </div>
+              <div class="log-view" id="logViewMain" data-log-view="main"></div>
+              <div class="log-box hidden" id="logBox"></div>
+            </div>
+            <div class="card" data-card="shinyFeed"><h3>Últimos shinies do servidor</h3><ul id="shinyFeed" class="shiny-feed"></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMBEDDED BROWSER STAGE (4 ISOLATED PERSISTENT PARTITIONS) -->
+      <section class="browser-stage" id="browserStage">
+        <div class="grid-toolbar" id="gridToolbar" aria-hidden="true"></div>
+        <div class="grid-gutter v" id="gridGutterV" hidden title="Arraste para redimensionar · duplo clique centraliza"></div>
+        <div class="grid-gutter h" id="gridGutterH" hidden title="Arraste para redimensionar · duplo clique centraliza"></div>
+        <div class="wv-slot slot-active" id="wv-slot-1" data-slot="1">
+          <div class="wv-bar">
+            <div class="wv-bar-left">
+              <span class="wv-grip grid-only" title="Arraste para trocar de lugar" aria-hidden="true" data-icon="grip"></span>
+              <span class="acc-dot" id="slotDot-1"></span>
+              <span class="wv-account-number" aria-hidden="true">1</span>
+              <span class="wv-title" id="slotTitle-1">Conta 1</span>
+              <span class="wv-hunt" id="slotHunt-1"></span>
+            </div>
+            <div class="wv-bar-actions">
+              <button type="button" class="btn sm icon-btn grid-only wv-max-toggle" data-slot-act="max" data-slot="1" title="Maximizar tela" aria-label="Maximizar tela da Conta 1" aria-pressed="false" data-icon="maximize"></button>
+              <button type="button" class="btn sm primary wv-main-action" data-slot-act="primary" data-slot="1">Conectar conta</button>
+              <button type="button" class="btn sm icon-btn wv-options-trigger" popovertarget="wv-options-1" aria-label="Opções da Conta 1" title="Opções da Conta 1" data-icon="more"></button>
+              <div class="wv-options" id="wv-options-1" popover="auto" role="group" aria-label="Ações da Conta 1">
+                <button type="button" class="btn sm" data-slot-act="game" data-slot="1" hidden>Abrir jogo</button>
+                <button type="button" class="btn sm" data-slot-act="summary" data-slot="1" title="Mostrar ou ocultar o resumo desta conta">Mostrar resumo</button>
+                <button type="button" class="btn sm slot-audio is-muted" data-slot-act="mute" data-slot="1" id="slotAudio-1" hidden>Ativar som</button>
+                <button type="button" class="btn sm slot-scale" data-slot-act="scale" data-slot="1" title="Alternar a escala da interface do jogo" hidden>Escala: Auto</button>
+                <button type="button" class="btn sm" data-slot-act="reload" data-slot="1" hidden>Recarregar jogo</button>
+                <button type="button" class="btn sm" data-open-settings="automation" data-settings-account="1" aria-label="Configurar Conta 1">Configurar conta</button>
+                <button type="button" class="btn sm grid-only" data-slot-act="feature" data-slot="1" hidden>Destacar esta conta</button>
+                <button type="button" class="btn sm grid-only" data-slot-act="focus" data-slot="1">Painel + Jogo</button>
+                <button type="button" class="btn sm grid-only" data-slot-act="hide" data-slot="1">Ocultar da grade</button>
+              </div>
+            </div>
+          </div>
+          <div class="wv-main" id="wv-main-1">
+            <div class="wv-body" id="wv-body-1">
+              <div class="wv-placeholder" id="wv-ph-1">
+                <div class="stage-live" id="stageLive-1"></div>
+                <div class="wv-placeholder-title" id="phTitle-1">Conta 1 · Modo Headless</div>
+                <div class="wv-placeholder-sub" id="phSub-1">Aguardando dados da conta.</div>
+                <div class="wv-placeholder-stats" id="phStats-1"></div>
+              </div>
+            </div>
+            <div class="wv-sum-resizer" data-sum-resize="1" title="Arraste para redimensionar a sidebar · duplo clique volta ao padrão" hidden></div>
+            <aside class="wv-summary" id="wv-summary-1" data-slot="1" hidden></aside>
+          </div>
+        </div>
+
+        <div class="wv-slot" id="wv-slot-2" data-slot="2">
+          <div class="wv-bar">
+            <div class="wv-bar-left">
+              <span class="wv-grip grid-only" title="Arraste para trocar de lugar" aria-hidden="true" data-icon="grip"></span>
+              <span class="acc-dot" id="slotDot-2"></span>
+              <span class="wv-account-number" aria-hidden="true">2</span>
+              <span class="wv-title" id="slotTitle-2">Conta 2</span>
+              <span class="wv-hunt" id="slotHunt-2"></span>
+            </div>
+            <div class="wv-bar-actions">
+              <button type="button" class="btn sm icon-btn grid-only wv-max-toggle" data-slot-act="max" data-slot="2" title="Maximizar tela" aria-label="Maximizar tela da Conta 2" aria-pressed="false" data-icon="maximize"></button>
+              <button type="button" class="btn sm primary wv-main-action" data-slot-act="primary" data-slot="2">Conectar conta</button>
+              <button type="button" class="btn sm icon-btn wv-options-trigger" popovertarget="wv-options-2" aria-label="Opções da Conta 2" title="Opções da Conta 2" data-icon="more"></button>
+              <div class="wv-options" id="wv-options-2" popover="auto" role="group" aria-label="Ações da Conta 2">
+                <button type="button" class="btn sm" data-slot-act="game" data-slot="2" hidden>Abrir jogo</button>
+                <button type="button" class="btn sm" data-slot-act="summary" data-slot="2" title="Mostrar ou ocultar o resumo desta conta">Mostrar resumo</button>
+                <button type="button" class="btn sm slot-audio is-muted" data-slot-act="mute" data-slot="2" id="slotAudio-2" hidden>Ativar som</button>
+                <button type="button" class="btn sm slot-scale" data-slot-act="scale" data-slot="2" title="Alternar a escala da interface do jogo" hidden>Escala: Auto</button>
+                <button type="button" class="btn sm" data-slot-act="reload" data-slot="2" hidden>Recarregar jogo</button>
+                <button type="button" class="btn sm" data-open-settings="automation" data-settings-account="2" aria-label="Configurar Conta 2">Configurar conta</button>
+                <button type="button" class="btn sm grid-only" data-slot-act="feature" data-slot="2" hidden>Destacar esta conta</button>
+                <button type="button" class="btn sm grid-only" data-slot-act="focus" data-slot="2">Painel + Jogo</button>
+                <button type="button" class="btn sm grid-only" data-slot-act="hide" data-slot="2">Ocultar da grade</button>
+              </div>
+            </div>
+          </div>
+          <div class="wv-main" id="wv-main-2">
+            <div class="wv-body" id="wv-body-2">
+              <div class="wv-placeholder" id="wv-ph-2">
+                <div class="stage-live" id="stageLive-2"></div>
+                <div class="wv-placeholder-title" id="phTitle-2">Conta 2 · Modo Headless</div>
+                <div class="wv-placeholder-sub" id="phSub-2">Aguardando dados da conta.</div>
+                <div class="wv-placeholder-stats" id="phStats-2"></div>
+              </div>
+            </div>
+            <div class="wv-sum-resizer" data-sum-resize="2" title="Arraste para redimensionar a sidebar · duplo clique volta ao padrão" hidden></div>
+            <aside class="wv-summary" id="wv-summary-2" data-slot="2" hidden></aside>
+          </div>
+        </div>
+
+        <div class="wv-slot" id="wv-slot-3" data-slot="3">
+          <div class="wv-bar">
+            <div class="wv-bar-left">
+              <span class="wv-grip grid-only" title="Arraste para trocar de lugar" aria-hidden="true" data-icon="grip"></span>
+              <span class="acc-dot" id="slotDot-3"></span>
+              <span class="wv-account-number" aria-hidden="true">3</span>
+              <span class="wv-title" id="slotTitle-3">Conta 3</span>
+              <span class="wv-hunt" id="slotHunt-3"></span>
+            </div>
+            <div class="wv-bar-actions">
+              <button type="button" class="btn sm icon-btn grid-only wv-max-toggle" data-slot-act="max" data-slot="3" title="Maximizar tela" aria-label="Maximizar tela da Conta 3" aria-pressed="false" data-icon="maximize"></button>
+              <button type="button" class="btn sm primary wv-main-action" data-slot-act="primary" data-slot="3">Conectar conta</button>
+              <button type="button" class="btn sm icon-btn wv-options-trigger" popovertarget="wv-options-3" aria-label="Opções da Conta 3" title="Opções da Conta 3" data-icon="more"></button>
+              <div class="wv-options" id="wv-options-3" popover="auto" role="group" aria-label="Ações da Conta 3">
+                <button type="button" class="btn sm" data-slot-act="game" data-slot="3" hidden>Abrir jogo</button>
+                <button type="button" class="btn sm" data-slot-act="summary" data-slot="3" title="Mostrar ou ocultar o resumo desta conta">Mostrar resumo</button>
+                <button type="button" class="btn sm slot-audio is-muted" data-slot-act="mute" data-slot="3" id="slotAudio-3" hidden>Ativar som</button>
+                <button type="button" class="btn sm slot-scale" data-slot-act="scale" data-slot="3" title="Alternar a escala da interface do jogo" hidden>Escala: Auto</button>
+                <button type="button" class="btn sm" data-slot-act="reload" data-slot="3" hidden>Recarregar jogo</button>
+                <button type="button" class="btn sm" data-open-settings="automation" data-settings-account="3" aria-label="Configurar Conta 3">Configurar conta</button>
+                <button type="button" class="btn sm grid-only" data-slot-act="feature" data-slot="3" hidden>Destacar esta conta</button>
+                <button type="button" class="btn sm grid-only" data-slot-act="focus" data-slot="3">Painel + Jogo</button>
+                <button type="button" class="btn sm grid-only" data-slot-act="hide" data-slot="3">Ocultar da grade</button>
+              </div>
+            </div>
+          </div>
+          <div class="wv-main" id="wv-main-3">
+            <div class="wv-body" id="wv-body-3">
+              <div class="wv-placeholder" id="wv-ph-3">
+                <div class="stage-live" id="stageLive-3"></div>
+                <div class="wv-placeholder-title" id="phTitle-3">Conta 3 · Offline</div>
+                <div class="wv-placeholder-sub" id="phSub-3">Aguardando dados da conta.</div>
+                <div class="wv-placeholder-stats" id="phStats-3"></div>
+              </div>
+            </div>
+            <div class="wv-sum-resizer" data-sum-resize="3" title="Arraste para redimensionar a sidebar · duplo clique volta ao padrão" hidden></div>
+            <aside class="wv-summary" id="wv-summary-3" data-slot="3" hidden></aside>
+          </div>
+        </div>
+
+        <div class="wv-slot" id="wv-slot-4" data-slot="4">
+          <div class="wv-bar">
+            <div class="wv-bar-left">
+              <span class="wv-grip grid-only" title="Arraste para trocar de lugar" aria-hidden="true" data-icon="grip"></span>
+              <span class="acc-dot" id="slotDot-4"></span>
+              <span class="wv-account-number" aria-hidden="true">4</span>
+              <span class="wv-title" id="slotTitle-4">Conta 4</span>
+              <span class="wv-hunt" id="slotHunt-4"></span>
+            </div>
+            <div class="wv-bar-actions">
+              <button type="button" class="btn sm icon-btn grid-only wv-max-toggle" data-slot-act="max" data-slot="4" title="Maximizar tela" aria-label="Maximizar tela da Conta 4" aria-pressed="false" data-icon="maximize"></button>
+              <button type="button" class="btn sm primary wv-main-action" data-slot-act="primary" data-slot="4">Conectar conta</button>
+              <button type="button" class="btn sm icon-btn wv-options-trigger" popovertarget="wv-options-4" aria-label="Opções da Conta 4" title="Opções da Conta 4" data-icon="more"></button>
+              <div class="wv-options" id="wv-options-4" popover="auto" role="group" aria-label="Ações da Conta 4">
+                <button type="button" class="btn sm" data-slot-act="game" data-slot="4" hidden>Abrir jogo</button>
+                <button type="button" class="btn sm" data-slot-act="summary" data-slot="4" title="Mostrar ou ocultar o resumo desta conta">Mostrar resumo</button>
+                <button type="button" class="btn sm slot-audio is-muted" data-slot-act="mute" data-slot="4" id="slotAudio-4" hidden>Ativar som</button>
+                <button type="button" class="btn sm slot-scale" data-slot-act="scale" data-slot="4" title="Alternar a escala da interface do jogo" hidden>Escala: Auto</button>
+                <button type="button" class="btn sm" data-slot-act="reload" data-slot="4" hidden>Recarregar jogo</button>
+                <button type="button" class="btn sm" data-open-settings="automation" data-settings-account="4" aria-label="Configurar Conta 4">Configurar conta</button>
+                <button type="button" class="btn sm grid-only" data-slot-act="feature" data-slot="4" hidden>Destacar esta conta</button>
+                <button type="button" class="btn sm grid-only" data-slot-act="focus" data-slot="4">Painel + Jogo</button>
+                <button type="button" class="btn sm grid-only" data-slot-act="hide" data-slot="4">Ocultar da grade</button>
+              </div>
+            </div>
+          </div>
+          <div class="wv-main" id="wv-main-4">
+            <div class="wv-body" id="wv-body-4">
+              <div class="wv-placeholder" id="wv-ph-4">
+                <div class="stage-live" id="stageLive-4"></div>
+                <div class="wv-placeholder-title" id="phTitle-4">Conta 4 · Offline</div>
+                <div class="wv-placeholder-sub" id="phSub-4">Aguardando dados da conta.</div>
+                <div class="wv-placeholder-stats" id="phStats-4"></div>
+              </div>
+            </div>
+            <div class="wv-sum-resizer" data-sum-resize="4" title="Arraste para redimensionar a sidebar · duplo clique volta ao padrão" hidden></div>
+            <aside class="wv-summary" id="wv-summary-4" data-slot="4" hidden></aside>
+          </div>
+        </div>
+      </section>
+      <!-- PAINEIS 2x2: as 4 contas em cartoes, sem navegador (eco) -->
+      <section class="panels-grid" id="panelsGrid" aria-label="Painéis das 4 contas"></section>
+    </main>
+  </div>
+
+  <div class="shiny-modal-backdrop hidden" id="shinyInspectModal" role="dialog" aria-modal="true" aria-labelledby="shinyInspectTitle">
+    <div class="shiny-modal-card">
+      <div class="shiny-modal-head">
+        <span class="shiny-modal-title" id="shinyInspectTitle">Ficha do Shiny</span>
+        <button type="button" class="icon-btn sm" id="btnCloseShinyInspect" aria-label="Fechar ficha">×</button>
+      </div>
+      <div class="shiny-modal-meta" id="shinyInspectMeta"></div>
+      <div class="shiny-modal-body" id="shinyInspectBody"></div>
+    </div>
+  </div>
+  <div class="shiny-modal-backdrop hidden" id="probGuideModal" role="dialog" aria-modal="true" aria-labelledby="probGuideTitle">
+    <div class="shiny-modal-card prob-guide-card">
+      <div class="shiny-modal-head">
+        <span class="shiny-modal-title" id="probGuideTitle">Guia &amp; Probabilidades</span>
+        <button type="button" class="icon-btn sm" id="btnCloseProbGuide" aria-label="Fechar guia">×</button>
+      </div>
+      <div class="shiny-modal-meta" id="probGuideMeta"></div>
+      <div class="prob-guide-body" id="probGuideBody"></div>
+    </div>
+  </div>
+  <div class="shiny-modal-backdrop hidden" id="mobileSyncModal" role="dialog" aria-modal="true" aria-labelledby="mobileSyncTitle">
+    <div class="shiny-modal-card mobile-sync-card">
+      <div class="shiny-modal-head">
+        <span class="shiny-modal-title" id="mobileSyncTitle">Celular: ver e controlar de qualquer lugar</span>
+        <button type="button" class="icon-btn sm" id="btnCloseMobileSync" aria-label="Fechar">×</button>
+      </div>
+      <div class="mobile-sync-body">
+        <div class="mobile-relay-box" id="mobileRelayBox">
+          <b>Sua conta GengarBot</b>
+          <p class="mobile-relay-status" id="mobileRelayStatus">Entre ou crie sua conta. O app do celular que entrar na mesma conta acha este PC de qualquer lugar, sem código e sem Tailscale.</p>
+          <form class="mobile-relay-form" id="mobileRelayForm" autocomplete="on">
+            <input type="email" id="mobileRelayEmail" placeholder="E-mail" autocomplete="username" spellcheck="false" />
+            <input type="password" id="mobileRelaySenha" placeholder="Senha (mínimo 10 caracteres)" autocomplete="current-password" />
+            <input type="password" id="mobileRelayNova" class="hidden" placeholder="Senha nova (mínimo 10 caracteres)" autocomplete="new-password" />
+            <div class="mobile-relay-row">
+              <button type="submit" class="btn sm primary" id="btnMobileRelayLogin">Entrar</button>
+              <button type="button" class="btn sm" id="btnMobileRelayCreate">Criar conta</button>
+              <button type="button" class="btn sm" id="btnMobileRelayForgot">Esqueci a senha</button>
+            </div>
+          </form>
+          <p class="mobile-relay-help" id="mobileRelayHelp">Sua conta do PokeIdle e as sessões das contas do jogo nunca saem deste PC. A senha da conta GengarBot vai só para o servidor do GengarBot e não fica salva aqui. O farm continua normal enquanto isso.</p>
+          <button type="button" class="btn sm hidden" id="btnMobileRelayUnpair">Sair da conta neste PC</button>
+        </div>
+
+        <details class="mobile-advanced">
+          <summary>Avançado: rede de casa (PIN), Termux e backup</summary>
+        <div class="mobile-sync-toggle-row">
+          <span class="mobile-status-pill" id="mobileSyncStatusPill">Desligado</span>
+          <button type="button" class="btn sm primary" id="btnMobileSyncToggle">Ligar painel do celular</button>
+          <button type="button" class="btn sm hidden" id="btnMobileRegenPin">Novo PIN</button>
+        </div>
+        <p class="mobile-panel-off" id="mobilePanelOff">Ligue para abrir um painel no celular com o resumo das contas (caçando ou não, hunt, nível da equipe) e os botões Voltar a farmar, Reiniciar e Reconectar. Só funciona no mesmo Wi-Fi e pede um PIN. Para usar de qualquer lugar, entre com a conta GengarBot acima. Fica ligado até você desligar, mesmo depois de fechar o app.</p>
+        <div class="mobile-panel-box hidden" id="mobilePanelBox">
+          <div class="mobile-qr-wrap"><img id="mobilePanelQr" width="170" height="170" alt="QR Code do painel" /></div>
+          <ol class="mobile-panel-steps">
+            <li>Conecte o celular no <b>mesmo Wi-Fi</b> deste PC.</li>
+            <li>No navegador do celular, digite:<br/><code class="mobile-panel-url" id="mobilePanelUrl"></code> <button type="button" class="btn sm" id="btnCopyPanelUrl">Copiar</button><span class="mobile-panel-alt" id="mobilePanelAlt"></span></li>
+            <li>Digite o PIN: <code class="mobile-pin-code" id="mobilePanelPin">------</code></li>
+          </ol>
+          <p class="mobile-pair-note">Ou aponte a câmera para o QR. O celular fica lembrado; se quiser tirar o acesso de todos, clique em <b>Novo PIN</b>.</p>
+          <div class="mobile-app-box">
+            <b>App Android (ficha, equipe, mercado e alertas)</b>
+            <p>Instale o APK da Release <b>app-android</b> do GitHub. No app, prefira entrar com a mesma conta GengarBot. Endereço local: <code class="mobile-panel-url" id="mobileAppAddress"></code> (mesmo PIN).</p>
+          </div>
+        </div>
+        <div class="mobile-pair-grid hidden" id="mobilePairBox">
+          <div class="mobile-qr-wrap">
+            <img id="mobileQrImg" width="188" height="188" alt="QR Code de pareamento" />
+          </div>
+          <div class="mobile-pair-info">
+            <div>
+              <span class="mobile-lbl">PIN de pareamento (6 dígitos)</span>
+              <code class="mobile-pin-code" id="mobilePinVal">------</code>
+            </div>
+            <div>
+              <span class="mobile-lbl">Link do QR (Instalador + Controle Remoto)</span>
+              <div class="mobile-copy-row">
+                <code class="mobile-url-code" id="mobilePairUrlVal"></code>
+                <button type="button" class="btn sm" id="btnCopyMobileUrl">Copiar</button>
+              </div>
+            </div>
+            <div>
+              <span class="mobile-lbl">URL local na rede Wi-Fi</span>
+              <div class="mobile-copy-row">
+                <code class="mobile-url-code" id="mobileLanUrlVal"></code>
+                <button type="button" class="btn sm" id="btnCopyLanUrl">Copiar</button>
+              </div>
+            </div>
+            <p class="mobile-pair-note">Aponte a câmera do celular para escolher entre <b>Instalação automática no Android</b> (baixa direto do PC e puxa as 4 sessões) ou <b>Controle Remoto</b>.</p>
+          </div>
+        </div>
+
+        <div class="mobile-acc-grid" id="mobileAccSummary"></div>
+
+        <div class="mobile-termux-guide">
+          <h4>Android em 1 passo (sem depender do GitHub)</h4>
+          <p class="mobile-guide-desc" id="termuxGuideLead">Ligue o servidor acima, instale o Termux (F-Droid) no celular e cole o comando direto da sua rede Wi-Fi:</p>
+          <div class="termux-cmd-box">
+            <code id="termuxInstallCmd">curl -fsSL https://raw.githubusercontent.com/asroche/pokeidle-bot/main/scripts/termux-install.sh | bash</code>
+            <button type="button" class="btn sm" id="btnCopyTermuxCmd">Copiar</button>
+          </div>
+          <p class="mobile-guide-desc">Depois de instalado uma vez, sempre que quiser rodar no celular digite apenas <code>nexo</code> no Termux e abra <code>http://127.0.0.1:17899</code> no Chrome.</p>
+        </div>
+
+        <details class="mobile-offline-details">
+          <summary>Backup Offline (sem Wi-Fi / importar JSON do celular)</summary>
+          <div class="mobile-offline-body">
+            <div class="mobile-offline-actions">
+              <button type="button" class="btn sm warn" id="btnMobileExportPause">Copiar pacote + Pausar PC</button>
+              <button type="button" class="btn sm" id="btnMobileExportKeep">Copiar pacote sem pausar</button>
+            </div>
+            <textarea id="mobileJsonInput" class="mobile-json-input" rows="4" placeholder="Cole aqui o JSON exportado do celular para importar no PC..."></textarea>
+            <div class="mobile-offline-import-row">
+              <button type="button" class="btn sm primary" id="btnMobileImportJson">Importar JSON para o PC</button>
+            </div>
+          </div>
+        </details>
+        </details>
+      </div>
+    </div>
+  </div>
+  <dialog id="ecoConfirm" class="eco-confirm" aria-labelledby="ecoConfirmTitle">
+    <h2 id="ecoConfirmTitle">Modo Eco</h2>
+    <p id="ecoConfirmSummary"></p>
+    <ul id="ecoConfirmAccounts"></ul>
+    <form method="dialog" class="eco-confirm-actions">
+      <button type="submit" class="btn" id="btnCancelEco" autofocus>Cancelar</button>
+      <button type="button" class="btn primary" id="btnConfirmEco">Confirmar Modo Eco</button>
+    </form>
+  </dialog>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <dialog id="jornadaPilot" class="jornada-pilot" aria-labelledby="jornadaPilotTitle">
+    <header>
+      <h2 id="jornadaPilotTitle">Jornada PokeNex</h2>
+      <button type="button" class="btn sm" id="jornadaPilotClose">Fechar</button>
+    </header>
+    <p>Consulte a caça automática da sua Jornada e receba alertas.</p>
+    <p id="jornadaPilotStatus" role="status">Sem vínculo.</p>
+    <section id="jornadaPilotSummary" hidden aria-label="Resumo da caça">
+      <h3 id="jornadaPilotHunt"></h3>
+      <p id="jornadaPilotTotals"></p>
+      <small id="jornadaPilotLast"></small>
+    </section>
+    <form id="jornadaPilotLink" autocomplete="off">
+      <label>Endereço HTTPS do PokeNex
+        <input id="jornadaPilotOrigin" type="url" required maxlength="350" autocomplete="off" />
+      </label>
+      <label>Token de leitura da Jornada
+        <input id="jornadaPilotToken" type="password" required maxlength="160" autocomplete="off" />
+      </label>
+      <button type="submit" class="btn sm primary">Vincular</button>
+    </form>
+    <div class="jornada-pilot-actions">
+      <button type="button" class="btn sm" id="jornadaPilotRefresh" disabled>Atualizar</button>
+      <button type="button" class="btn sm" id="jornadaPilotUnlink" disabled>Desvincular</button>
+    </div>
+  </dialog>
+  <dialog id="automationSettings" class="automation-settings" aria-labelledby="automationSettingsTitle">
+    <header class="automation-settings-head">
+      <h2 id="automationSettingsTitle">Configurações</h2>
+      <label class="settings-search"><span>Buscar configuração</span><input type="search" id="settingsSearch" placeholder="Ex.: reserva de gold" /></label>
+      <form method="dialog"><button type="submit" class="btn sm" aria-label="Fechar configurações">Fechar</button></form>
+    </header>
+    <div class="settings-layout">
+      <nav class="settings-nav" aria-label="Seções de configurações">
+        <span>Aplicativo</span>
+          <button type="button" class="btn sm" data-settings-tab="appearance" data-icon="palette">Aparência</button>
+          <button type="button" class="btn sm" data-settings-tab="display" data-icon="layout">Exibição</button>
+          <button type="button" class="btn sm" data-settings-tab="notifications" data-icon="bell">Notificações</button>
+        <span>Conta</span>
+          <button type="button" class="btn sm" data-settings-tab="automation" data-icon="sliders">Automação</button>
+          <button type="button" class="btn sm" data-settings-tab="drops" data-icon="package">Drops e capturas</button>
+          <button type="button" class="btn sm" data-settings-tab="connections" data-icon="plug">Contas e conexões</button>
+          <button type="button" class="btn sm" data-settings-tab="accent" data-icon="user">Cor da conta</button>
+      </nav>
+      <div class="settings-content">
+        <div class="settings-section-head">
+          <h3 id="settingsSectionTitle"></h3>
+          <label class="settings-account"><span>Editar conta</span><select id="automationSettingsAccount" aria-label="Conta das configurações"></select></label>
+          <span class="scope-badge all" id="settingsAppScope">Neste aplicativo</span>
+        </div>
+        <div class="settings-groups" id="settingsGroups" aria-label="Categorias de automação">
+          <button type="button" class="btn sm" data-settings-group="farm">Farm e captura</button>
+          <button type="button" class="btn sm" data-settings-group="purchases">Compras e limites</button>
+          <button type="button" class="btn sm" data-settings-group="routines">Rotinas</button>
+          <button type="button" class="btn sm" data-settings-group="lives">Lives</button>
+          <button type="button" class="btn sm" data-settings-group="profiles">Perfis</button>
+        </div>
+        <div class="settings-results" id="settingsResults" hidden></div>
+        <div id="automationSettingsBody" class="automation-settings-body"></div>
+        <div id="settingsParking" hidden>
+          <div class="card" id="settingsBellOptions"></div>
+          <div class="card" id="settingsMobile">
+            <h3>Celular</h3>
+            <p class="hint-text">Sincronização entre o PC e o Android para todas as contas.</p>
+            <button type="button" class="btn sm" id="btnSettingsMobile">Configurar celular</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="copyConfigDialog" class="automation-settings copy-settings" aria-labelledby="copyConfigTitle">
+    <form id="copyConfigForm">
+      <h2 id="copyConfigTitle">Copiar configurações</h2>
+      <p id="copyConfigSource"></p>
+      <p id="copyConfigHint">Substitui nas contas escolhidas apenas os blocos marcados abaixo.</p>
+      <fieldset>
+        <legend>O que copiar</legend>
+        <div id="copyConfigSections">
+          <label><input type="checkbox" id="copyIncludeGeneral" checked /> Automação geral (rotinas, limites, objetivo e lives)</label>
+          <label><input type="checkbox" id="copyIncludeSniper" /> <span id="copySniperLabel">Sniper do Mercado (regras, reservas e intervalo)</span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Contas de destino</legend><div id="copyConfigTargets"></div></fieldset>
+      <div role="status" id="copyConfigStatus" aria-live="polite"></div>
+      <div class="copy-settings-actions">
+        <button type="button" class="btn" id="btnCancelCfgCopy">Fechar</button>
+        <button type="submit" class="btn primary" id="btnConfirmCfgCopy" disabled>Copiar configurações</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="startScreen" class="start-screen hidden" role="dialog" aria-modal="true" aria-labelledby="startScreenTitle">
+    <div class="start-card">
+      <header class="start-head">
+        <img src="../../assets/assistente-idle-icon.png" width="40" height="40" alt="" />
+        <div>
+          <h2 id="startScreenTitle">Bem-vindo</h2>
+          <p>Escolha o que usar e conecte de 1 a 4 contas.</p>
+        </div>
+        <button type="button" class="icon-btn" id="ssClose" aria-label="Fechar" title="Fechar">×</button>
+      </header>
+      <div id="startScreenBody" class="start-body"></div>
+      <label class="ss-dontshow"><input type="checkbox" id="ssDontShow" /> Não mostrar ao abrir (o botão "Contas" no topo abre de novo)</label>
+    </div>
+  </div>
+
+  <script src="game-viewport.js"></script>
+  <script src="search-picker.js"></script>
+  <script src="renderer.js"></script>
+  <script src="hub-ui.js"></script>
+  <script src="assistant-ui.js"></script>
+  <script src="start-screen.js"></script>
+  <script src="simple-view.js"></script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1220" />
+<title>Assistente Idle · Painel</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b1220; --card:#121b2e; --tile:#0e1626; --line:#22304d; --text:#e8eefc; --soft:#9fb0d0; --ok:#2fd18b; --warn:#f5b545; --bad:#ff6b6b; --accent:#3b82f6; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: rgba(11,18,32,.96); border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 17px; }
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--soft); font-weight: 400; }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+  .live.on i { background: var(--ok); box-shadow: 0 0 0 3px rgba(47,209,139,.2); }
+  main { padding: 12px; display: grid; gap: 12px; max-width: 640px; margin: 0 auto; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .nick { font-weight: 700; font-size: 17px; }
+  .sub { color: var(--soft); font-size: 13px; }
+  .pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: #26324a; color: var(--soft); white-space: nowrap; }
+  .pill.ok { background: rgba(47,209,139,.15); color: var(--ok); }
+  .pill.warn { background: rgba(245,181,69,.15); color: var(--warn); }
+  .pill.bad { background: rgba(255,107,107,.15); color: var(--bad); }
+  .hunt { margin-top: 12px; padding: 12px; background: var(--tile); border-radius: 12px; }
+  .hunt-name { font-size: 18px; font-weight: 700; }
+  .hunt small { color: var(--soft); }
+  .move { margin-top: 10px; padding: 10px; border-radius: 10px; background: rgba(59,130,246,.12); border: 1px solid rgba(59,130,246,.4); font-size: 14px; }
+  .move.done { background: rgba(47,209,139,.12); border-color: rgba(47,209,139,.4); }
+  .move.failed { background: rgba(255,107,107,.12); border-color: rgba(255,107,107,.4); }
+  .move b { display: block; }
+  .move .btns { display: flex; gap: 8px; margin-top: 8px; }
+  .big { width: 100%; margin-top: 10px; }
+  .team { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; }
+  .team li { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .team li.active { color: var(--ok); }
+  .hp { color: var(--soft); font-size: 12px; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .nums div { background: var(--tile); border-radius: 10px; padding: 6px 8px; font-size: 12px; color: var(--soft); }
+  .nums b { display: block; font-size: 15px; color: var(--text); }
+  .tip, .log { font-size: 13px; color: var(--soft); margin: 10px 0 0; }
+  .ctl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  button { font: inherit; font-weight: 600; border-radius: 12px; border: 1px solid var(--line); background: #1a2540; color: var(--text); padding: 11px 8px; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.ghost { background: transparent; }
+  button.sm { padding: 7px 10px; font-size: 13px; }
+  button:disabled { opacity: .5; }
+  input { font: inherit; width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--tile); color: var(--text); }
+  #pin { font-size: 24px; letter-spacing: 8px; text-align: center; }
+  .login { max-width: 360px; margin: 40px auto; display: grid; gap: 12px; text-align: center; }
+  .msg { min-height: 20px; color: var(--bad); font-size: 13px; }
+  .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 20; background: #1f2b47; border: 1px solid var(--line); padding: 10px 14px; border-radius: 12px; font-size: 14px; max-width: 92vw; }
+  .muted { color: var(--soft); }
+  /* Folha de escolher hunt */
+  .sheet { position: fixed; inset: 0; z-index: 10; background: var(--bg); display: flex; flex-direction: column; }
+  .sheet-head { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .sheet-body { flex: 1; overflow: auto; padding: 12px 14px 20px; }
+  .sheet-foot { padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--card); display: grid; gap: 8px; }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+  .tabs button { padding: 9px 4px; font-size: 13px; }
+  .tabs button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+  .chips button { padding: 6px 12px; font-size: 13px; border-radius: 99px; }
+  .chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .why { color: var(--soft); font-size: 13px; margin: 10px 0; }
+  .opts { display: grid; gap: 8px; }
+  .opt { display: flex; gap: 10px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-align: left; width: 100%; }
+  .opt.on { border-color: var(--accent); background: rgba(59,130,246,.12); }
+  .opt .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--soft); flex: none; }
+  .opt.on .dot { border-color: var(--accent); background: radial-gradient(var(--accent) 45%, transparent 50%); }
+  .opt .t { flex: 1; }
+  .opt .t b { display: block; }
+  .opt .t span { color: var(--soft); font-size: 13px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(47,209,139,.15); color: var(--ok); margin-left: 6px; }
+  .badge.here { background: #26324a; color: var(--soft); }
+  .foot-sel { font-size: 13px; color: var(--soft); text-align: center; }
+  .foot-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .foot-btns button { padding: 13px 6px; }
+  .foot-btns small { display: block; font-weight: 400; font-size: 11px; opacity: .85; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Assistente Idle</h1>
+  <span class="live" id="live"><i></i><span id="liveText">Conectando…</span></span>
+  <button type="button" class="sm ghost" id="btnOut" hidden>Sair</button>
+</header>
+
+<section class="login card" id="login" hidden>
+  <h2 style="margin:0">Digite o PIN</h2>
+  <p class="muted" style="margin:0">O PIN aparece no app do PC, no botão <b>Celular</b>.</p>
+  <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" placeholder="······" />
+  <button type="button" class="primary" id="btnPin">Entrar</button>
+  <div class="msg" id="pinMsg"></div>
+</section>
+
+<main id="list" hidden></main>
+
+<section class="sheet" id="sheet" hidden>
+  <div class="sheet-head">
+    <div class="row"><b id="sheetTitle">Trocar de hunt</b><button type="button" class="sm ghost" id="sheetClose">Fechar</button></div>
+    <div class="sub" id="sheetSub"></div>
+    <div class="tabs" id="tabs">
+      <button type="button" data-style="xp">XP</button>
+      <button type="button" data-style="ouro">Gold</button>
+      <button type="button" data-style="shiny">Shiny</button>
+      <button type="button" data-style="pedra">Pedra</button>
+      <button type="button" data-style="todas">Todas</button>
+    </div>
+    <div class="chips" id="types" hidden></div>
+    <input id="search" placeholder="Procurar hunt pelo nome" hidden style="margin-top:10px" />
+  </div>
+  <div class="sheet-body">
+    <p class="why" id="why"></p>
+    <div class="opts" id="opts"></div>
+    <p class="muted" style="margin-top:14px;text-align:center"><button type="button" class="sm ghost" id="btnAuto">Deixar o bot escolher sozinho</button></p>
+  </div>
+  <div class="sheet-foot">
+    <div class="foot-sel" id="footSel">Escolha uma hunt na lista</div>
+    <div class="foot-btns">
+      <button type="button" id="goWait" disabled>Ir quando der<small>espera a luta acabar</small></button>
+      <button type="button" class="primary" id="goForce" disabled>Forçar agora<small>sai pelo Centro, cura e vai</small></button>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+  const LS = 'assistenteIdle.painelToken';
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = (n) => Number(n || 0).toLocaleString('pt-BR');
+  let token = localStorage.getItem(LS) || '';
+  let data = null;
+  let gotAt = 0;
+  let streamCtl = null;
+  let retryMs = 1000;
+  let pollTimer = null;
+  let liveOn = false;
+
+  function toast(text) {
+    const t = $('toast');
+    t.textContent = text;
+    t.hidden = false;
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => { t.hidden = true; }, 3500);
+  }
+
+  function setLive(on, text) {
+    liveOn = on;
+    $('live').classList.toggle('on', on);
+    $('liveText').textContent = text || (on ? 'Ao vivo' : 'Reconectando…');
+  }
+
+  function showLogin(msg = '') {
+    stopLive();
+    $('list').hidden = true;
+    $('btnOut').hidden = true;
+    $('sheet').hidden = true;
+    $('login').hidden = false;
+    $('pinMsg').textContent = msg;
+    setLive(false, 'Desconectado');
+  }
+
+  function unauthorized() {
+    token = '';
+    localStorage.removeItem(LS);
+    showLogin('O PIN mudou ou o acesso expirou. Digite de novo.');
+  }
+
+  async function api(path, opts = {}) {
+    const res = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...(opts.headers || {}) } });
+    if (res.status === 401) { unauthorized(); throw new Error('401'); }
+    return res.json();
+  }
+
+  async function login() {
+    const pin = $('pin').value.trim();
+    if (!/^\d{6}$/.test(pin)) { $('pinMsg').textContent = 'O PIN tem 6 números.'; return; }
+    $('btnPin').disabled = true;
+    try {
+      const res = await fetch('/api/pair', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin, label: 'painel-celular', remember: true }) });
+      const d = await res.json();
+      if (!d.ok) { $('pinMsg').textContent = d.error || 'PIN errado.'; return; }
+      token = d.token;
+      localStorage.setItem(LS, token);
+      $('pin').value = '';
+      start();
+    } catch {
+      $('pinMsg').textContent = 'Não achei o PC. Confira se o celular está no mesmo Wi-Fi.';
+    } finally {
+      $('btnPin').disabled = false;
+    }
+  }
+
+  // ------------------------------------------------------------------ Tempo real
+  function onData(d) {
+    if (!d || !d.ok) return;
+    data = d;
+    gotAt = Date.now();
+    render();
+  }
+
+  function stopLive() {
+    try { streamCtl?.abort(); } catch { /* ignore */ }
+    streamCtl = null;
+    clearInterval(pollTimer);
+    pollTimer = null;
+  }
+
+  async function startLive() {
+    stopLive();
+    const ctl = new AbortController();
+    streamCtl = ctl;
+    try {
+      const res = await fetch('/api/painel/stream', { headers: { Authorization: `Bearer ${token}` }, signal: ctl.signal, cache: 'no-store' });
+      if (res.status === 401) { unauthorized(); return; }
+      if (!res.ok || !res.body?.getReader) throw new Error('sem stream');
+      setLive(true);
+      retryMs = 1000;
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let buf = '';
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let i;
+        while ((i = buf.indexOf('\n\n')) >= 0) {
+          const chunk = buf.slice(0, i);
+          buf = buf.slice(i + 2);
+          const line = chunk.split('\n').find((l) => l.startsWith('data: '));
+          if (line) { try { onData(JSON.parse(line.slice(6))); } catch { /* ignore */ } }
+        }
+      }
+      throw new Error('fim');
+    } catch (err) {
+      if (ctl.signal.aborted || !token) return;
+      setLive(false);
+      // Sem stream (navegador antigo): busca a cada 2 s. Senão tenta de novo com espera crescente.
+      if (err.message === 'sem stream') {
+        pollTimer = setInterval(async () => { try { onData(await api('/api/painel')); setLive(true, 'Atualizando'); } catch { setLive(false); } }, 2000);
+        return;
+      }
+      setTimeout(() => { if (streamCtl === ctl) startLive(); }, retryMs);
+      retryMs = Math.min(10_000, retryMs * 2);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && token && !liveOn) startLive();
+  });
+
+  // ------------------------------------------------------------------ Cartões
+  function pillClass(a) {
+    if (a.manual) return 'warn';
+    if (a.running) return 'ok';
+    if (a.status === 'error') return 'bad';
+    if (a.status === 'paused' || a.status === 'connecting' || a.status === 'login') return 'warn';
+    return '';
+  }
+
+  function secs(ms) {
+    const left = Math.max(0, Math.ceil((Number(ms || 0) - (Date.now() - gotAt)) / 1000));
+    return left;
+  }
+
+  function moveHtml(a) {
+    const m = a.huntMove;
+    if (!m) return '';
+    if (!m.active) {
+      if (m.phase === 'done') return `<div class="move done"><b>✅ Chegou em ${esc(m.name)}</b></div>`;
+      if (m.phase === 'failed') return `<div class="move failed"><b>⚠️ ${esc(m.note || 'Não deu certo')}</b><div class="btns"><button type="button" class="sm primary" data-force="${esc(m.slug)}">Forçar agora</button></div></div>`;
+      return '';
+    }
+    const eta = m.etaMs > 0 ? ` <span data-eta="${m.etaMs}">(${secs(m.etaMs)}s)</span>` : '';
+    return `<div class="move"><b>⏳ Indo para ${esc(m.name)}${m.force ? ' (forçado)' : ''}</b>${esc(m.label)}${eta}
+      <div class="btns">${m.force ? '' : `<button type="button" class="sm primary" data-force="${esc(m.slug)}">Forçar agora</button>`}<button type="button" class="sm" data-cancel="1">Cancelar</button></div></div>`;
+  }
+
+  function card(a) {
+    const name = a.nick || `Conta ${a.account}`;
+    if (!a.hasSession) {
+      return `<article class="card"><div class="row"><span class="nick">${a.account}. ${esc(name)}</span><span class="pill">Sem login</span></div>
+        <p class="sub" style="margin:6px 0 0">Entre nesta conta pelo app do PC.</p></article>`;
+    }
+    const lockLine = a.huntLocked
+      ? `🔒 Travada por você: o bot não troca sozinho`
+      : a.huntAuto ? '🤖 O bot escolhe a melhor sozinho' : 'Sem trava';
+    const swapLine = !a.huntMove?.active && a.canSwapIn > 0 ? ` · troca liberada em <span data-eta="${a.canSwapIn}">${secs(a.canSwapIn)}s</span>` : '';
+    const team = a.team.length
+      ? `<ul class="team">${a.team.map((p) => `<li class="${p.active ? 'active' : ''}"><span>${p.active ? '▶ ' : ''}${esc(p.name)}${p.shiny ? ' ✨' : ''}</span><span>nv <b>${esc(p.level)}</b>${p.hpPct != null ? ` <span class="hp">· HP ${esc(p.hpPct)}%</span>` : ''}</span></li>`).join('')}</ul>`
+      : '';
+    return `<article class="card" data-acc="${a.account}">
+      <div class="row"><span class="nick">${a.account}. ${esc(name)}</span><span class="pill ${pillClass(a)}">${esc(a.manual ? 'Você no controle' : a.statusLabel)}</span></div>
+      <div class="sub">Treinador nv ${esc(a.level)} · ${fmt(a.gold)} gold</div>
+      <div class="hunt">
+        <small>Caçando em</small>
+        <div class="hunt-name">${esc(a.hunt || '—')}</div>
+        <small>${lockLine}${swapLine}</small>
+        ${moveHtml(a)}
+        <button type="button" class="primary big" data-pick="1">Trocar de hunt</button>
+      </div>
+      ${team}
+      <div class="nums"><div>XP/h<b>${fmt(a.xpPerHour)}</b></div><div>Gold/h<b>${fmt(a.goldPerHour)}</b></div><div>Abates<b>${fmt(a.kills)}</b></div></div>
+      ${a.tip ? `<p class="tip">💡 ${esc(a.tip)}</p>` : ''}
+      ${a.lastLog ? `<p class="log">Último: ${esc(a.lastLog.text)}</p>` : ''}
+      <div class="ctl">
+        ${a.running ? '<button type="button" data-act="pause">Pausar</button>' : '<button type="button" class="primary" data-act="start">Voltar a farmar</button>'}
+        <button type="button" data-act="restart">Reiniciar</button>
+        <button type="button" data-act="reconnect">Reconectar</button>
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    if (!data) return;
+    $('list').innerHTML = data.accounts.length ? data.accounts.map(card).join('') : '<p class="muted">Nenhuma conta configurada no PC.</p>';
+  }
+
+  // Contagem regressiva local entre uma atualização e outra.
+  setInterval(() => {
+    document.querySelectorAll('[data-eta]').forEach((el) => {
+      const s = secs(el.dataset.eta);
+      el.textContent = el.closest('.move') ? `(${s}s)` : `${s}s`;
+    });
+  }, 1000);
+
+  const LABELS = { start: 'Voltando a farmar', pause: 'Pausando', restart: 'Reiniciando', reconnect: 'Reconectando' };
+  async function act(account, action, extra = {}) {
+    const res = await api('/api/action', { method: 'POST', body: JSON.stringify({ account, action, ...extra }) });
+    return res;
+  }
+
+  $('list').addEventListener('click', async (ev) => {
+    const el = ev.target.closest('button');
+    if (!el) return;
+    const account = Number(el.closest('[data-acc]')?.dataset.acc);
+    if (!account) return;
+    try {
+      if (el.dataset.pick) { openSheet(account); return; }
+      if (el.dataset.force) {
+        el.disabled = true;
+        const r = await act(account, 'hunt-go', { slug: el.dataset.force, force: true });
+        toast(r.ok ? 'Forçando: sai da luta pelo Centro, cura e vai.' : (r.error || 'Não deu certo.'));
+        return;
+      }
+      if (el.dataset.cancel) {
+        el.disabled = true;
+        await act(account, 'hunt-move-cancel');
+        toast('Troca cancelada.');
+        return;
+      }
+      const action = el.dataset.act;
+      if (!action) return;
+      el.disabled = true;
+      const r = await act(account, action);
+      toast(r.ok ? `${LABELS[action]} a conta ${account}.` : (r.error || 'Não deu certo.'));
+    } catch (err) {
+      if (err.message !== '401') toast('Não consegui falar com o PC.');
+    }
+  });
+
+  // ------------------------------------------------------------------ Escolher hunt
+  const sheet = { account: 0, style: 'xp', type: null, slug: null, name: '', choices: null };
+
+  function openSheet(account) {
+    const a = data?.accounts.find((x) => x.account === account);
+    sheet.account = account;
+    sheet.slug = null;
+    sheet.name = '';
+    $('sheetTitle').textContent = `Trocar de hunt · ${a?.nick || `Conta ${account}`}`;
+    $('sheet').hidden = false;
+    $('search').value = '';
+    loadChoices();
+  }
+
+  async function loadChoices() {
+    const style = sheet.style === 'todas' ? 'xp' : sheet.style;
+    document.querySelectorAll('#tabs [data-style]').forEach((b) => b.classList.toggle('on', b.dataset.style === sheet.style));
+    $('opts').innerHTML = '<p class="muted">Calculando…</p>';
+    try {
+      const q = new URLSearchParams({ account: String(sheet.account), style, ...(sheet.type ? { type: sheet.type } : {}) });
+      const c = await api(`/api/hunts/choices?${q}`);
+      if (!c.ok) { $('opts').innerHTML = `<p class="muted">${esc(c.error || 'Sem lista de hunts.')}</p>`; return; }
+      sheet.choices = c;
+      if (sheet.style === 'pedra') sheet.type = c.stoneType;
+      drawChoices();
+    } catch (err) {
+      if (err.message !== '401') $('opts').innerHTML = '<p class="muted">Não consegui falar com o PC.</p>';
+    }
+  }
+
+  function drawChoices() {
+    const c = sheet.choices;
+    if (!c) return;
+    const act = c.activePokemon ? `Pokémon ativo: ${c.activePokemon.name} nv ${c.activePokemon.level}` : '';
+    $('sheetSub').textContent = act;
+    $('types').hidden = sheet.style !== 'pedra';
+    $('search').hidden = sheet.style !== 'todas';
+    if (sheet.style === 'pedra') {
+      $('types').innerHTML = c.stoneTypes.length
+        ? c.stoneTypes.map((t) => `<button type="button" data-type="${esc(t.type)}" class="${t.type === c.stoneType ? 'on' : ''}">${esc(t.label)}</button>`).join('')
+        : '';
+    }
+    let items;
+    if (sheet.style === 'todas') {
+      const term = $('search').value.trim().toLowerCase();
+      items = (c.all || []).filter((h) => !term || h.name.toLowerCase().includes(term))
+        .map((h) => ({ slug: h.slug, name: h.name, level: h.level, valueText: h.area === 'outland' ? 'Outland' : '', recommended: false }));
+      $('why').textContent = 'Todas as hunts liberadas no seu nível. Cuidado: aqui aparecem também as perigosas para o seu Pokémon ativo.';
+    } else {
+      items = c.items;
+      $('why').textContent = (c.why || '') + (c.calibNote && sheet.style !== 'pedra' ? ` ${c.calibNote}` : '') + (c.hiddenUnsafe ? ` (${c.hiddenUnsafe} hunt${c.hiddenUnsafe > 1 ? 's' : ''} perigosa${c.hiddenUnsafe > 1 ? 's' : ''} para ele ficaram de fora.)` : '');
+    }
+    const cur = data?.accounts.find((x) => x.account === sheet.account)?.huntSlug;
+    $('opts').innerHTML = items.length
+      ? items.map((h) => `<button type="button" class="opt ${h.slug === sheet.slug ? 'on' : ''}" data-slug="${esc(h.slug)}" data-name="${esc(h.name)}"><span class="dot"></span>
+          <span class="t"><b>${esc(h.name)}${h.recommended ? '<span class="badge">Recomendada</span>' : ''}${h.slug === cur ? '<span class="badge here">Você está aqui</span>' : ''}</b>
+          <span>nv ${esc(h.level)}${h.valueText ? ` · ${esc(h.valueText)}` : ''}</span></span></button>`).join('')
+      : `<p class="muted">${esc(c.empty || 'Nada para mostrar.')}</p>`;
+    updateFoot();
+  }
+
+  function updateFoot() {
+    const ok = Boolean(sheet.slug);
+    $('goWait').disabled = !ok;
+    $('goForce').disabled = !ok;
+    $('footSel').textContent = ok ? `Ir para ${sheet.name}` : 'Escolha uma hunt na lista';
+  }
+
+  $('tabs').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-style]');
+    if (!b) return;
+    sheet.style = b.dataset.style;
+    if (sheet.style !== 'pedra') sheet.type = null;
+    loadChoices();
+  });
+  $('types').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-type]');
+    if (!b) return;
+    sheet.type = b.dataset.type;
+    loadChoices();
+  });
+  $('search').addEventListener('input', drawChoices);
+  $('opts').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-slug]');
+    if (!b) return;
+    sheet.slug = b.dataset.slug;
+    sheet.name = b.dataset.name;
+    document.querySelectorAll('#opts .opt').forEach((o) => o.classList.toggle('on', o === b));
+    updateFoot();
+  });
+  $('sheetClose').addEventListener('click', () => { $('sheet').hidden = true; });
+
+  async function go(force) {
+    if (!sheet.slug) return;
+    $('goWait').disabled = true;
+    $('goForce').disabled = true;
+    try {
+      const r = await act(sheet.account, 'hunt-go', { slug: sheet.slug, force });
+      if (r.ok) {
+        $('sheet').hidden = true;
+        toast(force ? `Forçando ida para ${sheet.name}. Acompanhe no cartão.` : `Indo para ${sheet.name} assim que o jogo deixar. Acompanhe no cartão.`);
+      } else {
+        toast(r.error || 'Não deu certo.');
+        updateFoot();
+      }
+    } catch (err) {
+      if (err.message !== '401') toast('Não consegui falar com o PC.');
+      updateFoot();
+    }
+  }
+  $('goWait').addEventListener('click', () => go(false));
+  $('goForce').addEventListener('click', () => go(true));
+  $('btnAuto').addEventListener('click', async () => {
+    try {
+      const r = await act(sheet.account, 'hunt-auto');
+      $('sheet').hidden = true;
+      toast(r.ok ? 'O bot vai escolher a melhor hunt sozinho.' : (r.error || 'Não deu certo.'));
+    } catch (err) {
+      if (err.message !== '401') toast('Não consegui falar com o PC.');
+    }
+  });
+
+  $('btnPin').addEventListener('click', login);
+  $('pin').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') login(); });
+  $('btnOut').addEventListener('click', () => { token = ''; localStorage.removeItem(LS); showLogin(); });
+
+  function start() {
+    $('login').hidden = true;
+    $('list').hidden = false;
+    $('btnOut').hidden = false;
+    startLive();
+  }
+
+  if (token) start(); else showLogin();
+})();
+</script>
+</body>
+</html>
